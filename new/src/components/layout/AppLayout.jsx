@@ -1,43 +1,42 @@
-import { Outlet, useLocation } from 'react-router-dom'
-import Navbar from './Navbar'
-import MobileBottomNav from './MobileBottomNav'
-import { useAuth } from '@/context/AuthContext'
-import UsernameUpdateModal from '@/components/streaming/UsernameUpdateModal'
+import { Outlet, useLocation } from 'react-router-dom';
+import Navbar from './Navbar';
+import MobileBottomNav from './MobileBottomNav';
+import Footer from '../ui/Footer';
+import UsernameUpdateModal from '@/components/streaming/UsernameUpdateModal';
 
 /**
- * AppLayout — wraps all app pages with the Navbar and (if authenticated)
- * the mobile bottom navigation. Adds correct body padding so content
- * doesn't hide under the fixed bars.
- * For /login, the global navbar is hidden as requested.
+ * AppLayout — wraps all app pages with the glass Navbar, responsive MobileBottomNav,
+ * and consistent safe-area padding so fixed bars never occlude page CTAs.
  */
 export default function AppLayout() {
-  const { isAuthenticated } = useAuth()
-  const location = useLocation()
-  const isLoginPage = location.pathname === '/login'
+  const location = useLocation();
+  const isLoginPage = location.pathname === '/login';
+  const isStudioFullScreen =
+    location.pathname.startsWith('/studio/') || location.pathname === '/studio';
 
   if (isLoginPage) {
     return (
-      <div className="flex flex-col min-h-dvh bg-[#fcfcfd] dark:bg-gray-950 text-gray-950 dark:text-white">
+      <div className="flex flex-col min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-main)]">
         <main className="flex-1 flex flex-col min-h-dvh">
           <Outlet />
         </main>
       </div>
-    )
+    );
   }
 
   return (
-    <div className="flex flex-col min-h-dvh">
+    <div className="flex flex-col min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-main)]">
       <Navbar />
 
-      {/* Main content — padded for mobile bottom nav (80px) if authenticated, and pt-24 sm:pt-28 to clear fixed Navbar */}
-      <main className={`flex-1 w-full max-w-full min-w-0 overflow-x-clip pt-24 sm:pt-28 ${isAuthenticated ? 'pb-20 lg:pb-0' : ''}`}>
+      {/* Main content — clears fixed Navbar (h-16 sm:h-20) and MobileBottomNav (pb-24 on <lg) */}
+      <main className="flex-1 w-full max-w-full min-w-0 overflow-x-clip pt-16 sm:pt-20 pb-24 lg:pb-0">
         <Outlet />
       </main>
 
-      {isAuthenticated && <MobileBottomNav />}
-      
-      {/* Required Modals */}
+      {!isStudioFullScreen && <Footer />}
+      {!isStudioFullScreen && <MobileBottomNav />}
+
       <UsernameUpdateModal />
     </div>
-  )
+  );
 }

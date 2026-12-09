@@ -126,42 +126,51 @@ if ($method === 'GET' && $path === '/user/continue-watching') {
     require_auth();
     $user_id = (int)$_SESSION['user_id'];
 
-    $stmt = $conn->prepare("
-        SELECT wh.recording_id, wh.progress_seconds, wh.duration_seconds, wh.last_watched_at,
-               r.title, r.description, r.thumbnail_url, r.video_url, r.category, r.program_date,
-               p.title AS program_title
-        FROM praise_watch_history wh
-        JOIN praise_program_recordings r ON r.id = wh.recording_id
-        LEFT JOIN praise_programs p ON p.id = r.program_id
-        WHERE wh.user_id = ? AND wh.completed = 0 AND wh.progress_seconds > 10
-        ORDER BY wh.last_watched_at DESC
-        LIMIT 10
-    ");
-    $stmt->bind_param("i", $user_id);
-    $stmt->execute();
-    $res = $stmt->get_result();
     $items = [];
-    while ($row = $res->fetch_assoc()) {
-        $dur = (int)$row['duration_seconds'];
-        $prog = (int)$row['progress_seconds'];
-        $pct = $dur > 0 ? min(99, max(1, round(($prog / $dur) * 100))) : 0;
-        $remaining = max(0, $dur - $prog);
-        $min_left = max(1, ceil($remaining / 60));
+    try {
+        $stmt = $conn->prepare("
+            SELECT wh.recording_id, wh.progress_seconds, wh.duration_seconds, wh.last_watched_at,
+                   r.title, r.description, r.thumbnail_url, r.video_url, r.category, r.program_date,
+                   p.title AS program_title
+            FROM praise_watch_history wh
+            JOIN praise_program_recordings r ON r.id = wh.recording_id
+            LEFT JOIN praise_programs p ON p.id = r.program_id
+            WHERE wh.user_id = ? AND wh.completed = 0 AND wh.progress_seconds > 10
+            ORDER BY wh.last_watched_at DESC
+            LIMIT 10
+        ");
+        if ($stmt) {
+            $stmt->bind_param("i", $user_id);
+            $stmt->execute();
+            $res = $stmt->get_result();
+            while ($res && ($row = $res->fetch_assoc())) {
+                $dur = (int)$row['duration_seconds'];
+                $prog = (int)$row['progress_seconds'];
+                $pct = $dur > 0 ? min(99, max(1, round(($prog / $dur) * 100))) : 0;
+                $remaining = max(0, $dur - $prog);
+                $min_left = max(1, ceil($remaining / 60));
 
-        $items[] = [
-            'recording_id' => (int)$row['recording_id'],
-            'title' => $row['title'],
-            'category' => $row['category'] ?: 'Replay',
-            'thumbnail_url' => $row['thumbnail_url'],
-            'video_url' => $row['video_url'],
-            'progress' => $pct,
-            'progress_seconds' => $prog,
-            'duration_seconds' => $dur,
-            'timeLeft' => "{$min_left} min left",
-            'last_watched_at' => $row['last_watched_at']
-        ];
+                $items[] = [
+                    'recording_id' => (int)$row['recording_id'],
+                    'title' => $row['title'],
+                    'program_title' => $row['program_title'] ?: 'Praise Program',
+                    'category' => $row['category'] ?: 'Replay',
+                    'thumbnail_url' => $row['thumbnail_url'],
+                    'video_url' => $row['video_url'],
+                    'progress' => $pct,
+                    'percent' => $pct,
+                    'progress_seconds' => $prog,
+                    'duration_seconds' => $dur,
+                    'timeLeft' => "{$min_left} min left",
+                    'last_watched_at' => $row['last_watched_at']
+                ];
+            }
+            $stmt->close();
+        }
+    } catch (\Throwable $e) {
+        error_log('continue-watching query failed: ' . $e->getMessage());
+        $items = [];
     }
-    $stmt->close();
 
     json_response(['success' => true, 'data' => $items]);
 }
@@ -184,18 +193,25 @@ if ($method === 'POST' && $path === '/watch-history') {
     // If user watched >= 90% of video or explicit complete, mark completed = 1
     $completed = ($is_explicit_complete || ($duration_seconds > 0 && ($progress_seconds / $duration_seconds) >= 0.90)) ? 1 : 0;
 
-    $stmt = $conn->prepare("
-        INSERT INTO praise_watch_history (user_id, recording_id, progress_seconds, duration_seconds, completed, last_watched_at)
-        VALUES (?, ?, ?, ?, ?, NOW())
-        ON DUPLICATE KEY UPDATE
-            progress_seconds = VALUES(progress_seconds),
-            duration_seconds = VALUES(duration_seconds),
-            completed = VALUES(completed),
-            last_watched_at = NOW()
-    ");
-    $stmt->bind_param("iiiii", $user_id, $recording_id, $progress_seconds, $duration_seconds, $completed);
-    $stmt->execute();
-    $stmt->close();
+    try {
+        $stmt = $conn->prepare("
+            INSERT INTO praise_watch_history (user_id, recording_id, progress_seconds, duration_seconds, completed, last_watched_at)
+            VALUES (?, ?, ?, ?, ?, NOW())
+            ON DUPLICATE KEY UPDATE
+                progress_seconds = VALUES(progress_seconds),
+                duration_seconds = VALUES(duration_seconds),
+                completed = VALUES(completed),
+                last_watched_at = NOW()
+        ");
+        if ($stmt) {
+            $stmt->bind_param("iiiii", $user_id, $recording_id, $progress_seconds, $duration_seconds, $completed);
+            $stmt->execute();
+            $stmt->close();
+        }
+    } catch (\Throwable $e) {
+        error_log('watch-history save failed: ' . $e->getMessage());
+        json_response(['success' => false, 'message' => 'Watch history unavailable.'], 200);
+    }
 
     json_response(['success' => true, 'completed' => (bool)$completed]);
 }

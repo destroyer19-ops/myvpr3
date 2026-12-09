@@ -149,20 +149,20 @@ export default function RealtimeViewerPage() {
       </div>
 
       {/* Engagement / Chat Sidebar placeholder */}
-      <div className="w-full lg:w-96 bg-white dark:bg-gray-900 lg:rounded-2xl border border-gray-100 dark:border-gray-800 flex flex-col shadow-sm shrink-0">
-        <div className="p-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-850">
+      <div className="w-full lg:w-96 bg-white dark:bg-[#11162b] lg:rounded-2xl border border-gray-100 dark:border-white/[0.08] flex flex-col shadow-sm shrink-0">
+        <div className="p-4 border-b border-gray-100 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04]">
           <h2 className="font-bold text-gray-950 dark:text-white">Live Chat</h2>
           <p className="text-xs text-gray-500 dark:text-gray-400">Experimental Real-Time Mode</p>
         </div>
         
-        <div className="flex-1 bg-gray-50/30 dark:bg-gray-950 flex items-center justify-center p-6 text-center">
+        <div className="flex-1 bg-gray-50/30 dark:bg-[#070913] flex items-center justify-center p-6 text-center">
           <p className="text-gray-500 dark:text-gray-400 text-sm">
             Chat is disabled in this Real-Time comparison view. Focus on latency and video quality testing.
           </p>
         </div>
 
         {/* Giving / Salvation Action Buttons */}
-        <div className="p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-850 flex gap-2">
+        <div className="p-4 border-t border-gray-100 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04] flex gap-2">
           <a 
             href="/give" 
             target="_blank" 

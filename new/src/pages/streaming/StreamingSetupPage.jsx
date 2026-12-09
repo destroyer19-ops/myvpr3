@@ -94,7 +94,7 @@ export default function StreamingSetupPage() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-12 bg-[var(--bg-canvas)]">
-        <div className="w-12 h-12 border-4 border-gray-200 dark:border-gray-700 border-t-gray-900 dark:border-t-white rounded-full animate-spin mb-4"></div>
+        <div className="w-12 h-12 border-4 border-gray-200 dark:border-white/10 border-t-gray-900 dark:border-t-white rounded-full animate-spin mb-4"></div>
         <p className="text-gray-500 dark:text-gray-400 font-medium">Loading credentials...</p>
       </div>
     );
@@ -155,7 +155,7 @@ export default function StreamingSetupPage() {
         <div className="space-y-6">
           
           {/* Step 1: Destination / Server */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-white/[0.08] relative overflow-hidden">
              <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none text-gray-900 dark:text-white">
                 <Server className="w-32 h-32" />
              </div>
@@ -169,7 +169,7 @@ export default function StreamingSetupPage() {
              </div>
 
              <div className="relative z-10">
-                <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-brand-accent)] focus-within:border-[var(--color-brand-accent)] transition-all">
+                <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-brand-accent)] focus-within:border-[var(--color-brand-accent)] transition-all">
                   <input 
                     type="text"
                     value={streamUrl} 
@@ -178,7 +178,7 @@ export default function StreamingSetupPage() {
                   />
                   <button 
                     onClick={() => handleCopy(streamUrl, 'url')}
-                    className="flex items-center justify-center gap-2 px-6 bg-white dark:bg-gray-800/80 border-l border-gray-200 dark:border-gray-700 font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors active:bg-gray-100 shrink-0"
+                    className="flex items-center justify-center gap-2 px-6 bg-white dark:bg-gray-800/80 border-l border-gray-200 dark:border-white/10 font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors active:bg-gray-100 shrink-0"
                   >
                     {copiedUrl ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
                     <span className="hidden sm:inline">{copiedUrl ? 'Copied' : 'Copy'}</span>
@@ -188,7 +188,7 @@ export default function StreamingSetupPage() {
           </div>
 
           {/* Step 2: Stream Key */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-white/[0.08] relative overflow-hidden">
              <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none text-gray-900 dark:text-white">
                 <Key className="w-32 h-32" />
              </div>
@@ -202,7 +202,7 @@ export default function StreamingSetupPage() {
              </div>
 
              <div className="relative z-10">
-                <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-brand-accent)] focus-within:border-[var(--color-brand-accent)] transition-all mb-4">
+                <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-brand-accent)] focus-within:border-[var(--color-brand-accent)] transition-all mb-4">
                   <input 
                     type={showKey ? 'text' : 'password'}
                     value={streamKey} 
@@ -211,14 +211,14 @@ export default function StreamingSetupPage() {
                   />
                   <button 
                     onClick={() => setShowKey(!showKey)}
-                    className="flex items-center justify-center px-4 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors bg-transparent border-l border-gray-200 dark:border-gray-700 shrink-0"
+                    className="flex items-center justify-center px-4 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors bg-transparent border-l border-gray-200 dark:border-white/10 shrink-0"
                     title={showKey ? 'Hide Key' : 'Show Key'}
                   >
                     {showKey ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                   <button 
                     onClick={() => handleCopy(streamKey, 'key')}
-                    className="flex items-center justify-center gap-2 px-6 bg-white dark:bg-gray-800/80 border-l border-gray-200 dark:border-gray-700 font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors active:bg-gray-100 shrink-0"
+                    className="flex items-center justify-center gap-2 px-6 bg-white dark:bg-gray-800/80 border-l border-gray-200 dark:border-white/10 font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors active:bg-gray-100 shrink-0"
                   >
                     {copiedKey ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
                     <span className="hidden sm:inline">{copiedKey ? 'Copied' : 'Copy'}</span>
@@ -235,7 +235,7 @@ export default function StreamingSetupPage() {
           </div>
 
           {/* Step 3: Recommended OBS Encoder Settings (1080p vs 720p) */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-white/[0.08] relative overflow-hidden">
              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 rounded-full flex items-center justify-center font-bold text-lg">3</div>
@@ -264,25 +264,25 @@ export default function StreamingSetupPage() {
              </div>
 
              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-gray-800">
+                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-white/[0.08]">
                   <span className="text-xs uppercase font-bold text-gray-400 dark:text-gray-500 block mb-1">Canvas & Output</span>
                   <p className="text-base font-bold text-gray-900 dark:text-white">{encoderPreset === '1080p' ? '1920 × 1080' : '1280 × 720'}</p>
                   <span className="text-xs text-gray-500 dark:text-gray-400">Aspect Ratio 16:9</span>
                 </div>
 
-                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-gray-800">
+                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-white/[0.08]">
                   <span className="text-xs uppercase font-bold text-gray-400 dark:text-gray-500 block mb-1">Rate Control & Bitrate</span>
                   <p className="text-base font-bold text-gray-900 dark:text-white">{encoderPreset === '1080p' ? '5,000 – 6,000 kbps' : '2,500 – 3,500 kbps'}</p>
                   <span className="text-xs text-gray-500 dark:text-gray-400">CBR (Constant Bitrate)</span>
                 </div>
 
-                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-gray-800">
+                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-white/[0.08]">
                   <span className="text-xs uppercase font-bold text-gray-400 dark:text-gray-500 block mb-1">Keyframe Interval</span>
                   <p className="text-base font-bold text-indigo-600 dark:text-indigo-400">2 seconds</p>
                   <span className="text-xs text-gray-500 dark:text-gray-400">Crucial for IVS ABR</span>
                 </div>
 
-                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-gray-800">
+                <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-2xl border border-gray-100 dark:border-white/[0.08]">
                   <span className="text-xs uppercase font-bold text-gray-400 dark:text-gray-500 block mb-1">Framerate & Audio</span>
                   <p className="text-base font-bold text-gray-900 dark:text-white">30 or 60 FPS</p>
                   <span className="text-xs text-gray-500 dark:text-gray-400">AAC 160 kbps, 48 kHz</span>
@@ -298,7 +298,7 @@ export default function StreamingSetupPage() {
           </div>
 
           {/* Step 4: Remote Guest Integration (VDO.Ninja) */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 dark:border-white/[0.08] relative overflow-hidden">
              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 rounded-full flex items-center justify-center font-bold text-lg">
@@ -337,7 +337,7 @@ export default function StreamingSetupPage() {
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="e.g. Pastor David or Guest Speaker"
-                    className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                    className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-gray-200 outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                   />
                 </div>
                 <div>
@@ -347,7 +347,7 @@ export default function StreamingSetupPage() {
                   <select
                     value={guestQuality}
                     onChange={(e) => setGuestQuality(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm text-gray-800 dark:text-gray-200 outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                    className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-800 dark:text-gray-200 outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                   >
                     <option value="1080p">1080p (Full HD, 3.5 Mbps)</option>
                     <option value="720p">720p (HD, 2.0 Mbps)</option>
@@ -371,7 +371,7 @@ export default function StreamingSetupPage() {
                       Test Guest View <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-purple-500">
+                  <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-purple-500">
                     <input 
                       type="text" 
                       value={guestInviteUrl} 
@@ -380,7 +380,7 @@ export default function StreamingSetupPage() {
                     />
                     <button 
                       onClick={() => handleCopy(guestInviteUrl, 'guest')}
-                      className="flex items-center gap-1.5 px-4 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 font-semibold text-xs text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40 shrink-0"
+                      className="flex items-center gap-1.5 px-4 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-white/10 font-semibold text-xs text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40 shrink-0"
                     >
                       {copiedGuestUrl ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
                       <span>{copiedGuestUrl ? 'Copied' : 'Copy Guest Link'}</span>
@@ -395,7 +395,7 @@ export default function StreamingSetupPage() {
                       2. OBS Browser Source URL (Paste into OBS Studio)
                     </span>
                   </div>
-                  <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-purple-500">
+                  <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-purple-500">
                     <input 
                       type="text" 
                       value={obsBrowserSourceUrl} 
@@ -404,7 +404,7 @@ export default function StreamingSetupPage() {
                     />
                     <button 
                       onClick={() => handleCopy(obsBrowserSourceUrl, 'obs')}
-                      className="flex items-center gap-1.5 px-4 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 font-semibold text-xs text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40 shrink-0"
+                      className="flex items-center gap-1.5 px-4 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-white/10 font-semibold text-xs text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40 shrink-0"
                     >
                       {copiedObsUrl ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
                       <span>{copiedObsUrl ? 'Copied' : 'Copy OBS URL'}</span>
@@ -414,7 +414,7 @@ export default function StreamingSetupPage() {
              </div>
 
              {/* Expandable OBS Browser Source instructions */}
-             <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+             <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/[0.08]">
                 <button
                   type="button"
                   onClick={() => setShowObsInstructions(!showObsInstructions)}
@@ -425,7 +425,7 @@ export default function StreamingSetupPage() {
                 </button>
 
                 {showObsInstructions && (
-                  <div className="mt-3 p-4 bg-gray-50 dark:bg-gray-800/80 rounded-2xl text-xs text-gray-600 dark:text-gray-300 space-y-2 border border-gray-200/60 dark:border-gray-700 animate-in fade-in duration-200">
+                  <div className="mt-3 p-4 bg-gray-50 dark:bg-gray-800/80 rounded-2xl text-xs text-gray-600 dark:text-gray-300 space-y-2 border border-gray-200/60 dark:border-white/10 animate-in fade-in duration-200">
                     <p className="font-bold text-gray-800 dark:text-white">How to add your remote guest in OBS:</p>
                     <ol className="list-decimal list-inside space-y-1.5 pl-1">
                       <li>In OBS Studio, navigate to the <strong>Sources</strong> dock and click <strong>+ → Browser</strong>.</li>
@@ -459,7 +459,7 @@ export default function StreamingSetupPage() {
           </div>
 
           {/* Reset Key Section */}
-          <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+          <div className="mt-12 pt-8 border-t border-gray-200 dark:border-white/[0.08]">
             <h3 className="text-lg font-bold text-gray-950 dark:text-white mb-2">Need a new stream key?</h3>
             <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-2xl">
               If your stream key has been compromised, you can generate a new one immediately. Any active broadcasts using the old key will be abruptly stopped.
@@ -467,7 +467,7 @@ export default function StreamingSetupPage() {
             <button 
               onClick={resetStreamKey}
               disabled={resetting}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-red-600 dark:hover:border-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 font-semibold rounded-full transition-all focus:ring-4 focus:ring-red-100 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-white/10 hover:border-red-600 dark:hover:border-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 font-semibold rounded-full transition-all focus:ring-4 focus:ring-red-100 disabled:opacity-50"
             >
               <RefreshCw className={`w-4 h-4 ${resetting ? 'animate-spin' : ''}`} /> 
               {resetting ? 'Resetting...' : 'Reset Stream Key'}

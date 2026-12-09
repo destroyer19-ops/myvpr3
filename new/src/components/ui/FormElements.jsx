@@ -42,11 +42,11 @@ export function Input({ error, className = '', ...props }) {
     <input
       className={`
         w-full px-4 py-3 rounded-xl text-sm text-[var(--color-brand-text)]
-        bg-gray-50 dark:bg-gray-800 border transition-all outline-none
+        bg-gray-50 dark:bg-white/[0.05] border transition-all outline-none
         placeholder:text-[var(--color-brand-muted)]
         ${error
           ? 'border-[var(--color-danger)] focus:ring-2 focus:ring-[rgba(239,68,68,0.2)]'
-          : 'border-gray-200 dark:border-gray-700 focus:border-[#5b3ee4] dark:focus:border-[#818cf8] focus:ring-2 focus:ring-[#5b3ee4]/20'
+          : 'border-gray-200 dark:border-white/10 focus:border-[#f5b942] focus:ring-2 focus:ring-[#f5b942]/20'
         }
         ${className}
       `}
@@ -64,11 +64,11 @@ export function PasswordInput({ error, className = '', ...props }) {
         type={show ? 'text' : 'password'}
         className={`
           w-full px-4 py-3 pr-11 rounded-xl text-sm text-[var(--color-brand-text)]
-          bg-gray-50 dark:bg-gray-800 border transition-all outline-none
+          bg-gray-50 dark:bg-white/[0.05] border transition-all outline-none
           placeholder:text-[var(--color-brand-muted)]
           ${error
             ? 'border-[var(--color-danger)] focus:ring-2 focus:ring-[rgba(239,68,68,0.2)]'
-            : 'border-gray-200 dark:border-gray-700 focus:border-[#5b3ee4] dark:focus:border-[#818cf8] focus:ring-2 focus:ring-[#5b3ee4]/20'
+            : 'border-gray-200 dark:border-white/10 focus:border-[#f5b942] focus:ring-2 focus:ring-[#f5b942]/20'
           }
           ${className}
         `}
@@ -93,10 +93,10 @@ export function Select({ error, className = '', children, ...props }) {
     <select
       className={`
         w-full px-4 py-3 rounded-xl text-sm text-[var(--color-brand-text)]
-        bg-gray-50 dark:bg-gray-800 border transition-all outline-none appearance-none
+        bg-gray-50 dark:bg-[#0c1021] border transition-all outline-none appearance-none
         ${error
           ? 'border-[var(--color-danger)] focus:ring-2 focus:ring-[rgba(239,68,68,0.2)]'
-          : 'border-gray-200 dark:border-gray-700 focus:border-[#5b3ee4] dark:focus:border-[#818cf8] focus:ring-2 focus:ring-[#5b3ee4]/20'
+          : 'border-gray-200 dark:border-white/10 focus:border-[#f5b942] focus:ring-2 focus:ring-[#f5b942]/20'
         }
         ${className}
       `}
@@ -109,12 +109,12 @@ export function Select({ error, className = '', children, ...props }) {
 
 // ─── Button ───────────────────────────────────────────────────────────────────
 export function Button({ loading, children, variant = 'primary', className = '', ...props }) {
-  const base = 'w-full py-3 px-6 rounded-full text-sm font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer'
+  const base = 'w-full py-3.5 px-6 rounded-full text-sm font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer'
   const variants = {
-    primary:     'bg-[#5b3ee4] hover:bg-[#4f2bee] text-white shadow-md active:scale-95',
-    secondary:   'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750',
-    outline:     'border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-full',
-    ghost:       'bg-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full border-0',
+    primary:     'bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] shadow-lg shadow-amber-500/20 active:scale-95',
+    secondary:   'bg-white dark:bg-white/[0.06] text-gray-900 dark:text-white border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/[0.12]',
+    outline:     'border border-gray-200 dark:border-white/10 text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-full',
+    ghost:       'bg-transparent text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/[0.06] rounded-full border-0',
     danger:      'bg-[var(--color-danger)] text-white hover:opacity-90 rounded-full',
     destructive: 'bg-[var(--color-danger)] text-white hover:opacity-90 rounded-full',
   }

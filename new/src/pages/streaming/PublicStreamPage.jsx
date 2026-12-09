@@ -146,58 +146,65 @@ export default function PublicStreamPage() {
   }, [streamData]);
 
   if (loading) {
-    return <div className="flex justify-center p-12 text-white">Loading stream...</div>;
+    return (
+      <div className="flex flex-col justify-center items-center min-h-[70dvh]">
+        <div className="w-10 h-10 border-4 border-white/10 border-t-[#f5b942] rounded-full animate-spin mb-3" />
+        <p className="text-slate-400 text-sm">Loading stream...</p>
+      </div>
+    );
   }
 
   if (error || !streamData) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 text-center text-gray-950 dark:text-white min-h-[60vh]">
-        <div className="text-6xl mb-4">📺</div>
-        <h1 className="font-serif text-2xl font-bold mb-2">Stream Offline</h1>
-        <p className="text-gray-500 dark:text-gray-400">{error || 'This user is not currently broadcasting.'}</p>
+      <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center text-gray-950 dark:text-white min-h-[65dvh]">
+        <div className="bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/[0.08] rounded-3xl p-8 sm:p-12 max-w-md w-full">
+          <div className="text-5xl mb-4">📺</div>
+          <h1 className="font-display text-2xl font-bold mb-2">Stream Offline</h1>
+          <p className="text-slate-500 dark:text-slate-400 text-sm">{error || 'This user is not currently broadcasting.'}</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto p-0 lg:p-4 h-[calc(100vh-64px)] flex flex-col lg:flex-row gap-4">
+    <div className="max-w-[1400px] mx-auto px-0 lg:px-6 py-0 lg:py-6 min-h-[calc(100dvh-80px)] flex flex-col lg:flex-row gap-4 lg:gap-6">
       {/* Main Video Section */}
-      <div className="flex-1 bg-black flex flex-col lg:rounded-2xl overflow-hidden relative shadow-2xl">
-        <video 
-          ref={videoRef} 
-          className="w-full h-full object-contain bg-black" 
-          controls 
+      <div className="flex-1 bg-black flex flex-col lg:rounded-3xl overflow-clip relative shadow-2xl border border-white/10 min-h-[260px] aspect-video lg:aspect-auto">
+        <video
+          ref={videoRef}
+          className="w-full h-full object-contain bg-black"
+          controls
           playsInline
         />
-        
-        {/* Stream Info Overlay / Banner */}
-        <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/80 to-transparent p-4 flex justify-between items-start pointer-events-none z-10">
+
+        {/* Stream Info Overlay */}
+        <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/85 to-transparent p-4 sm:p-5 flex justify-between items-start pointer-events-none z-10">
           <div>
-            <div className="inline-block bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider mb-2 animate-pulse shadow-sm">
-              LIVE
+            <div className="inline-flex items-center gap-1.5 bg-[#e11d48] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              Live
             </div>
-            <h1 className="text-xl font-bold text-white drop-shadow-md">{username}'s Broadcast</h1>
+            <h1 className="font-display text-lg sm:text-xl font-bold text-white drop-shadow-md">{username}'s Broadcast</h1>
           </div>
 
-          {/* Quality Selector */}
           {qualities.length > 0 && (
             <div className="relative pointer-events-auto">
               <button
                 type="button"
                 onClick={() => setShowQualityMenu(!showQualityMenu)}
-                className="bg-black/70 hover:bg-black/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 backdrop-blur-md flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                className="bg-black/70 hover:bg-black/90 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/20 backdrop-blur-md flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
                 title="Select Playback Quality"
               >
-                <Settings className="w-3.5 h-3.5 text-blue-400" />
+                <Settings className="w-3.5 h-3.5 text-[#f5b942]" />
                 <span>{isAuto ? `Auto (${activeQuality?.name || 'ABR'})` : (activeQuality?.name || 'HD')}</span>
               </button>
 
               {showQualityMenu && (
-                <div className="absolute right-0 mt-1.5 w-36 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-2xl py-1 text-xs text-gray-900 dark:text-white z-30 animate-in fade-in duration-150">
+                <div className="absolute right-0 mt-1.5 w-36 bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl py-1 text-xs text-gray-900 dark:text-white z-30">
                   <button
                     type="button"
                     onClick={() => handleSelectQuality('auto')}
-                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${isAuto ? 'text-[#5b3ee4] dark:text-[#818cf8] font-bold' : 'text-gray-700 dark:text-gray-300'}`}
+                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-white/[0.06] transition-colors ${isAuto ? 'text-[#f5b942] font-bold' : 'text-gray-700 dark:text-slate-300'}`}
                   >
                     <span>Auto (ABR)</span>
                     {isAuto && <Check className="w-3.5 h-3.5" />}
@@ -209,7 +216,7 @@ export default function PublicStreamPage() {
                         key={q.name}
                         type="button"
                         onClick={() => handleSelectQuality(q)}
-                        className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${isSelected ? 'text-[#5b3ee4] dark:text-[#818cf8] font-bold' : 'text-gray-700 dark:text-gray-300'}`}
+                        className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-white/[0.06] transition-colors ${isSelected ? 'text-[#f5b942] font-bold' : 'text-gray-700 dark:text-slate-300'}`}
                       >
                         <span>{q.name}</span>
                         {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -224,31 +231,28 @@ export default function PublicStreamPage() {
       </div>
 
       {/* Engagement / Chat Sidebar */}
-      <div className="w-full lg:w-96 bg-white dark:bg-gray-900 lg:rounded-2xl border border-gray-100 dark:border-gray-800 flex flex-col shadow-sm shrink-0">
-        <div className="p-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-850">
-          <h2 className="font-bold text-gray-950 dark:text-white">Live Chat</h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Room: {streamData.chat_room_id}</p>
-        </div>
-        
-        <div className="flex-1 bg-white dark:bg-gray-950" id="ngage-chat-container">
-          {/* Ngage dynamically injects chat here */}
+      <div className="w-full lg:w-96 bg-white dark:bg-[#11162b] lg:rounded-3xl border border-gray-200 dark:border-white/[0.08] flex flex-col shrink-0 overflow-clip">
+        <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-white/[0.08]">
+          <h2 className="font-display font-bold text-gray-950 dark:text-white">Live Chat</h2>
+          <p className="text-xs text-slate-400">Room: {streamData.chat_room_id}</p>
         </div>
 
-        {/* Giving / Salvation Action Buttons */}
-        <div className="p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-850 flex gap-2">
-          <a 
-            href="/give" 
-            target="_blank" 
+        <div className="flex-1 min-h-[280px] bg-white dark:bg-[#0b0f1f]" id="ngage-chat-container" />
+
+        <div className="p-4 border-t border-gray-100 dark:border-white/[0.08] flex gap-2.5">
+          <a
+            href="/give"
+            target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-[#5b3ee4] hover:bg-[#4f2bee] text-white font-bold py-2.5 px-4 rounded-full transition-all text-xs text-center shadow-xs"
+            className="flex-1 bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] font-bold py-2.5 px-4 rounded-full transition-all text-xs text-center"
           >
             Give Offering
           </a>
-          <a 
-            href="/salvation" 
-            target="_blank" 
+          <a
+            href="/salvation"
+            target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-[#0d9488] hover:bg-[#0f766e] text-white font-bold py-2.5 px-4 rounded-full transition-all text-xs text-center shadow-xs"
+            className="flex-1 bg-[#14b8a6] hover:bg-[#0d9488] text-[#070913] font-bold py-2.5 px-4 rounded-full transition-all text-xs text-center"
           >
             Salvation
           </a>

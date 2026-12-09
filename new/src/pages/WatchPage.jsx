@@ -5,6 +5,7 @@ import {
   RotateCcw, Sparkles, CheckCircle2, Film
 } from 'lucide-react';
 import { videosApi, programsApi, watchHistoryApi } from '../services/api';
+import VideoPlayer from '../components/ui/VideoPlayer';
 
 function formatTime(seconds) {
   if (!seconds || isNaN(seconds)) return '0:00';
@@ -221,35 +222,35 @@ export default function WatchPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#fcfcfd] dark:bg-gray-950 text-gray-950 dark:text-white animate-in fade-in duration-300 pb-28 lg:pb-16">
-      
+    <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-main)] pb-16">
+
       {/* Video Player Section */}
-      <div className="w-full bg-black relative aspect-video max-h-[75vh] mx-auto overflow-hidden shadow-2xl">
-        
+      <div className="w-full bg-black relative aspect-video max-h-[70dvh] mx-auto overflow-clip shadow-2xl border-b border-white/[0.08]">
+
         {/* Back Button Overlay */}
         <div className="absolute top-0 left-0 right-0 p-4 sm:p-6 z-20 bg-gradient-to-b from-black/80 via-black/30 to-transparent flex justify-between items-center">
-          <Link 
-            to="/dashboard" 
-            className="inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors bg-black/40 hover:bg-black/60 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium"
+          <Link
+            to="/videos"
+            className="inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors bg-black/50 hover:bg-black/70 backdrop-blur-md px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-white/10"
           >
             <ArrowLeft className="w-4 h-4" />
-            Dashboard
+            Library
           </Link>
           <div className="flex items-center gap-2">
             {isRecording && video.saved_progress > 5 && (
               <button
                 type="button"
                 onClick={handleRestart}
-                className="text-white/90 hover:text-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer"
+                className="text-white/90 hover:text-white bg-black/50 hover:bg-black/70 backdrop-blur-md px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer border border-white/10"
                 title="Restart playback from 0:00"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Restart</span>
               </button>
             )}
-            <button 
+            <button
               onClick={handleShare}
-              className="text-white/90 hover:text-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium flex items-center gap-1.5 cursor-pointer"
+              className="text-[#070913] bg-[#f5b942] hover:bg-[#ffd166] px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <Share2 className="w-4 h-4" />
               {copied ? 'Copied' : 'Share'}
@@ -259,7 +260,7 @@ export default function WatchPage() {
 
         {/* Resume Toast */}
         {resumeToast && (
-          <div className="absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-30 bg-black/85 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-white/10 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-30 bg-black/85 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-white/10 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             <span>{resumeToast}</span>
           </div>
@@ -267,71 +268,57 @@ export default function WatchPage() {
 
         {/* Player Container */}
         <div className="absolute inset-0 flex items-center justify-center">
-          {isYouTube ? (
-            <iframe
-              src={youtubeEmbedUrl}
-              title={video.title}
-              className="w-full h-full"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <video 
-              ref={videoRef}
-              controls 
-              autoPlay 
-              className="w-full h-full object-contain"
-              src={video.video_url}
-              poster={video.thumbnail_url}
-              onLoadedMetadata={handleLoadedMetadata}
-              onTimeUpdate={handleTimeUpdate}
-              onPause={handlePause}
-              onEnded={handleEnded}
-            >
-              Your browser does not support the video tag.
-            </video>
-          )}
+          <VideoPlayer
+            src={video.video_url}
+            poster={video.thumbnail_url}
+            title={video.title}
+            isLive={false}
+            externalVideoRef={videoRef}
+            onLoadedMetadata={handleLoadedMetadata}
+            onTimeUpdate={handleTimeUpdate}
+            onPause={handlePause}
+            onEnded={handleEnded}
+          />
         </div>
       </div>
 
       {/* Content Metadata Section */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+
           {/* Main Info */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 min-w-0">
             <div className="flex flex-wrap items-center gap-2.5 mb-3">
               {isRecording ? (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-[#5b3ee4] dark:text-[#a5b4fc] text-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7c5cff]/15 border border-[#7c5cff]/30 text-[#7c5cff] text-xs font-bold uppercase tracking-wider">
                   <Film className="w-3.5 h-3.5" /> Recorded Replay
                 </span>
               ) : (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-[#5b3ee4] dark:text-[#a5b4fc] text-xs font-bold uppercase tracking-wider">
-                  VOD Video
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#f5b942]/15 border border-[#f5b942]/30 text-[#f5b942] text-xs font-bold uppercase tracking-wider">
+                  VOD Teaching
                 </span>
               )}
 
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-medium">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-slate-300 text-xs font-medium">
                 {categoryName}
               </span>
 
               {video.program_title && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 text-xs font-medium">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] text-slate-300 text-xs font-medium">
                   {video.program_title}
                 </span>
               )}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-950 dark:text-white mb-4 leading-tight">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white mb-5 leading-tight">
               {video.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-7">
               <button
                 type="button"
                 onClick={() => setInList(!inList)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#5b3ee4] hover:bg-[#4f2bee] text-white font-semibold text-sm shadow-md transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] font-bold text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95 cursor-pointer"
               >
                 {inList ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                 {inList ? 'Saved in Library' : 'Save to Library'}
@@ -339,46 +326,46 @@ export default function WatchPage() {
             </div>
 
             {video.description && (
-              <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-                <h3 className="font-serif font-bold text-lg text-gray-950 dark:text-white mb-2">Description</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+              <div className="bg-white dark:bg-[#11162b] rounded-2xl p-6 border border-gray-200 dark:border-white/[0.08]">
+                <h3 className="font-display font-bold text-base text-gray-950 dark:text-white mb-2">About this teaching</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
                   {video.description}
                 </p>
               </div>
             )}
           </div>
-          
+
           {/* Sidebar Info Card */}
-          <div className="lg:col-span-4">
-            <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-              <h3 className="font-serif font-bold text-lg text-gray-950 dark:text-white mb-4">Program Details</h3>
-              <div className="space-y-3.5 text-sm">
+          <div className="lg:col-span-4 min-w-0">
+            <div className="bg-white dark:bg-[#11162b] rounded-2xl p-6 border border-gray-200 dark:border-white/[0.08]">
+              <h3 className="font-display font-bold text-base text-gray-950 dark:text-white mb-4">Program Details</h3>
+              <div className="space-y-3 text-sm">
                 {video.program_title && (
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
-                    <span className="text-gray-400">Program</span>
-                    <span className="font-medium text-gray-800 dark:text-gray-200">{video.program_title}</span>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-white/[0.07]">
+                    <span className="text-slate-400">Program</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{video.program_title}</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-400">{isRecording ? 'Recorded on' : 'Added on'}</span>
-                  <span className="font-medium text-gray-800 dark:text-gray-200">
+                <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-white/[0.07]">
+                  <span className="text-slate-400">{isRecording ? 'Recorded on' : 'Added on'}</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">
                     {new Date(video.program_date || video.created_at || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-400">Category</span>
-                  <span className="font-medium text-gray-800 dark:text-gray-200">{categoryName}</span>
+                <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-white/[0.07]">
+                  <span className="text-slate-400">Category</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">{categoryName}</span>
                 </div>
                 {video.duration_seconds > 0 && (
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
-                    <span className="text-gray-400">Duration</span>
-                    <span className="font-medium text-gray-800 dark:text-gray-200">{formatTime(video.duration_seconds)}</span>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-white/[0.07]">
+                    <span className="text-slate-400">Duration</span>
+                    <span className="font-semibold text-gray-900 dark:text-white tabular-nums">{formatTime(video.duration_seconds)}</span>
                   </div>
                 )}
                 {isRecording && (
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-gray-400">Viewing Progress</span>
-                    <span className="font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-slate-400">Viewing Progress</span>
+                    <span className="font-semibold text-emerald-500 flex items-center gap-1 tabular-nums">
                       <Clock className="w-3.5 h-3.5" />
                       {video.saved_progress > 0 ? `${formatTime(video.saved_progress)} saved` : 'Ready to watch'}
                     </span>

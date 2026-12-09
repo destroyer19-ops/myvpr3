@@ -46,28 +46,28 @@ export default function UsernameUpdateModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-      <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-md w-full">
-        <h2 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-2">Update Required</h2>
-        <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm leading-relaxed">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-md w-full">
+        <h2 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-2">Update Required</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
           Your current username contains invalid characters. To continue using the platform and enable streaming features, please choose a new username containing only letters, numbers, and underscores.
         </p>
-        
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Label htmlFor="username">New Username</Label>
-            <Input 
+            <Input
               id="username"
-              type="text" 
-              value={newUsername} 
+              type="text"
+              value={newUsername}
               onChange={(e) => setNewUsername(e.target.value)}
               placeholder="e.g. john_doe"
               required
             />
           </div>
-          
-          {error && <p className="text-red-500 text-xs font-semibold">{error}</p>}
-          
+
+          {error && <p className="text-rose-500 text-xs font-semibold">{error}</p>}
+
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? 'Updating...' : 'Update Username'}
           </Button>

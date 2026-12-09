@@ -152,8 +152,8 @@ export default function CrusadeRoomPage() {
     <div className="container max-w-6xl mx-auto px-4 py-6 pb-24 md:pb-8">
       {showVisitorModal && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-gray-800 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative">
-            <div className="bg-gradient-to-r from-purple-500/10 to-indigo-500/10 p-6 border-b border-gray-100 dark:border-gray-800">
+          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-white/[0.08] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative">
+            <div className="bg-gradient-to-r from-purple-500/10 to-indigo-500/10 p-6 border-b border-gray-100 dark:border-white/[0.08]">
               <button
                 onClick={() => { setShowVisitorModal(false); localStorage.setItem(`identified_${code}`, 'true'); }}
                 className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-white p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -184,7 +184,7 @@ export default function CrusadeRoomPage() {
                 <input
                   type="text" value={visitorForm.name}
                   onChange={e => setVisitorForm({ ...visitorForm, name: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
+                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
                   placeholder="e.g. John Doe" required
                 />
               </div>
@@ -193,7 +193,7 @@ export default function CrusadeRoomPage() {
                 <input
                   type="email" value={visitorForm.email}
                   onChange={e => setVisitorForm({ ...visitorForm, email: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
+                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
                   placeholder="your@email.com"
                 />
               </div>
@@ -202,7 +202,7 @@ export default function CrusadeRoomPage() {
                 <select
                   value={visitorForm.country}
                   onChange={e => setVisitorForm({ ...visitorForm, country: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
+                  className="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-4 py-2.5 rounded-xl outline-none focus:border-[#5b3ee4] focus:ring-1 focus:ring-[#5b3ee4] transition-all text-sm"
                 >
                   <option value="">Select your country...</option>
                   {COUNTRIES.map(c => (
@@ -237,8 +237,8 @@ export default function CrusadeRoomPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Video Area */}
-        <div className="lg:col-span-2 flex flex-col gap-6">
-          <div className="bg-black rounded-3xl overflow-hidden aspect-video shadow-xl relative border border-black/10 dark:border-gray-800">
+        <div className="lg:col-span-2 min-w-0 flex flex-col gap-6">
+          <div className="bg-black rounded-3xl overflow-clip aspect-video shadow-2xl relative border border-white/10">
             {isScheduled ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-950 text-white p-6 text-center">
                 <CalendarCountdown crusade={crusade} startTime={startTime} code={code} />
@@ -272,10 +272,10 @@ export default function CrusadeRoomPage() {
             )}
           </div>
 
-          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-gray-800 p-6 sm:p-8 rounded-3xl shadow-sm">
+          <div className="bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/[0.08] p-6 sm:p-8 rounded-3xl shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
               <div>
-                <h1 className="font-serif text-2xl sm:text-3xl font-normal text-gray-900 dark:text-white tracking-tight mb-3">
+                <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-gray-950 dark:text-white tracking-tight mb-3">
                   {crusade.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -297,7 +297,7 @@ export default function CrusadeRoomPage() {
             )}
 
             {/* Action Buttons */}
-            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-3">
+            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-white/[0.08] flex flex-wrap gap-3">
               <button
                 onClick={() => setShowGiveLife(true)}
                 className="flex items-center gap-2 bg-[#5b3ee4] hover:bg-[#4b2ee0] text-white text-xs sm:text-sm font-semibold py-2.5 px-5 rounded-full shadow-sm shadow-purple-500/20 transition-all hover:scale-[1.02]"
@@ -363,7 +363,7 @@ export default function CrusadeRoomPage() {
                   <input
                     readOnly
                     value={shareData.share_url}
-                    className="flex-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 text-xs font-mono px-3 py-2.5 rounded-l-xl outline-none"
+                    className="flex-1 bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-200 text-xs font-mono px-3 py-2.5 rounded-l-xl outline-none"
                   />
                   <button
                     onClick={() => { 
@@ -381,22 +381,22 @@ export default function CrusadeRoomPage() {
         </div>
 
         {/* Sidebar / Chat */}
-        <div className="lg:col-span-1 flex flex-col gap-4">
-          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-gray-800 rounded-3xl flex flex-col h-[480px] lg:h-auto lg:flex-1 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/30">
-              <h3 className="font-semibold text-sm text-gray-900 dark:text-white flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#5b3ee4]" /> Live Chat
+        <div className="lg:col-span-1 min-w-0 flex flex-col gap-4">
+          <div className="bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/[0.08] rounded-3xl flex flex-col h-[480px] lg:h-auto lg:flex-1 shadow-sm overflow-clip">
+            <div className="p-4 border-b border-gray-100 dark:border-white/[0.08] flex justify-between items-center bg-gray-50/50 dark:bg-white/[0.03]">
+              <h3 className="font-display font-bold text-sm text-gray-950 dark:text-white flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#f5b942]" /> Live Chat
               </h3>
             </div>
             <div className="flex-1 p-6 flex items-center justify-center text-center text-gray-400 dark:text-gray-500 text-xs">
               <p>Live chat &amp; community interactions<br/>are active during live sessions.</p>
             </div>
-            <div className="p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/30">
+            <div className="p-4 border-t border-gray-100 dark:border-white/[0.08] bg-gray-50/50 dark:bg-[#11162b]/30">
               <input
                 type="text"
                 placeholder="Say something..."
                 disabled
-                className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 py-2.5 rounded-full text-xs text-gray-400 dark:text-gray-500 cursor-not-allowed outline-none"
+                className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/10 px-4 py-2.5 rounded-full text-xs text-gray-400 dark:text-gray-500 cursor-not-allowed outline-none"
               />
             </div>
           </div>
@@ -406,9 +406,9 @@ export default function CrusadeRoomPage() {
       {/* Give Your Life to Christ Modal */}
       {showGiveLife && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-gray-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-y-auto max-h-[90vh]">
-            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
-              <h3 className="font-serif text-xl font-normal text-gray-900 dark:text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-white/[0.08] rounded-3xl max-w-2xl w-full shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-white/[0.08]">
+              <h3 className="font-display text-xl font-normal text-gray-900 dark:text-white flex items-center gap-2">
                 <Heart className="w-5 h-5 text-rose-500 fill-rose-500" /> Give Your Life to Christ
               </h3>
               <button onClick={() => setShowGiveLife(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
@@ -426,7 +426,7 @@ export default function CrusadeRoomPage() {
                 </video>
               </div>
               <div className="bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/30 rounded-2xl p-6 text-left">
-                <p className="text-[#5b3ee4] dark:text-purple-300 leading-relaxed italic text-sm font-serif">
+                <p className="text-[#5b3ee4] dark:text-purple-300 leading-relaxed italic text-sm font-display">
                   "O Lord God, I believe with all my heart in Jesus Christ, Son of the living God. I believe He died for me and God raised Him from the dead. I believe He's alive today. I confess with my mouth that Jesus Christ is the Lord of my life from this day. Through Him and in His Name, I have eternal life; I'm born again. Thank you Lord, for saving my soul! I'm now a child of God. Hallelujah!"
                 </p>
               </div>
@@ -443,7 +443,7 @@ export default function CrusadeRoomPage() {
                 <Heart className="w-4 h-4 fill-white" /> If you said this prayer we have a gift for you
               </a>
             </div>
-            <div className="p-4 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+            <div className="p-4 border-t border-gray-100 dark:border-white/[0.08] flex justify-end">
               <button onClick={() => setShowGiveLife(false)} className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Close</button>
             </div>
           </div>
@@ -453,9 +453,9 @@ export default function CrusadeRoomPage() {
       {/* Give Offerings & Partnership Modal */}
       {showOfferings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-gray-800 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
-              <h3 className="font-serif text-lg font-normal text-gray-900 dark:text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#111827] border border-gray-100 dark:border-white/[0.08] rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-white/[0.08]">
+              <h3 className="font-display text-lg font-normal text-gray-900 dark:text-white flex items-center gap-2">
                 <HandCoins className="w-5 h-5 text-emerald-600" /> Give Offerings &amp; Partnership
               </h3>
               <button onClick={() => setShowOfferings(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
@@ -466,7 +466,7 @@ export default function CrusadeRoomPage() {
               <p className="text-gray-600 dark:text-gray-300 text-center text-xs leading-relaxed">
                 Thank you for your interest in supporting our ministry. Please use the details below to give your offerings or partner with us.
               </p>
-              <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/60 rounded-2xl p-5">
+              <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-white/10/60 rounded-2xl p-5">
                 <h4 className="font-bold text-gray-900 dark:text-white mb-3 text-xs uppercase tracking-wider">Bank Account Details</h4>
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between"><span className="text-gray-500 dark:text-gray-400">Account No:</span><span className="text-gray-900 dark:text-white font-mono font-bold">1000316347</span></div>
@@ -474,7 +474,7 @@ export default function CrusadeRoomPage() {
                   <div className="flex justify-between"><span className="text-gray-500 dark:text-gray-400">Bank:</span><span className="text-gray-900 dark:text-white font-medium">Parallex Bank</span></div>
                 </div>
               </div>
-              <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/60 rounded-2xl p-5 text-center">
+              <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-white/10/60 rounded-2xl p-5 text-center">
                 <h4 className="font-bold text-gray-900 dark:text-white mb-2 text-xs uppercase tracking-wider">Espees Merchant Code</h4>
                 <p className="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-2xl">LMM01</p>
               </div>
@@ -483,7 +483,7 @@ export default function CrusadeRoomPage() {
                 <a href="mailto:finance@virtualpraiseroom.com" className="text-[#5b3ee4] hover:underline font-medium">finance@virtualpraiseroom.com</a>
               </p>
             </div>
-            <div className="p-4 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+            <div className="p-4 border-t border-gray-100 dark:border-white/[0.08] flex justify-end">
               <button onClick={() => setShowOfferings(false)} className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Close</button>
             </div>
           </div>
@@ -537,7 +537,7 @@ function CalendarCountdown({ crusade, startTime, code }) {
       </div>
 
       <div>
-        <h2 className="font-serif text-2xl md:text-3xl font-normal text-white text-center leading-tight mb-2">
+        <h2 className="font-display text-2xl md:text-3xl font-normal text-white text-center leading-tight mb-2">
           {crusade.title}
         </h2>
         <p className="text-gray-400 text-xs sm:text-sm text-center">

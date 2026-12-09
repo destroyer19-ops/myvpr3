@@ -286,8 +286,8 @@ export default function BrowserStudioPage() {
     <div className="max-w-6xl mx-auto p-4 lg:p-8 relative animate-in fade-in duration-300 pb-28 lg:pb-16 text-gray-950 dark:text-white">
       {setupState !== 'ready' && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm rounded-3xl">
-          <div className="max-w-md w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-8 text-center shadow-2xl">
-            <h2 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-3">Studio Setup</h2>
+          <div className="max-w-md w-full bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl p-8 text-center shadow-2xl">
+            <h2 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-3">Studio Setup</h2>
             
             {setupState === 'initial' && (
               <>
@@ -302,7 +302,7 @@ export default function BrowserStudioPage() {
 
             {setupState === 'requesting' && (
               <div className="flex flex-col items-center py-6">
-                <div className="w-12 h-12 rounded-full border-4 border-gray-200 dark:border-gray-700 border-t-[#5b3ee4] animate-spin mb-4" />
+                <div className="w-12 h-12 rounded-full border-4 border-gray-200 dark:border-white/10 border-t-[#5b3ee4] animate-spin mb-4" />
                 <p className="text-gray-600 dark:text-gray-400 text-sm">Requesting permissions and initializing Studio...</p>
               </div>
             )}
@@ -323,7 +323,7 @@ export default function BrowserStudioPage() {
 
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-1.5 tracking-tight">Browser Studio</h1>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-1.5 tracking-tight">Browser Studio</h1>
           <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">Broadcast directly from your browser to your public viewing page.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -342,7 +342,7 @@ export default function BrowserStudioPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
         
         {/* Main Preview */}
-        <div className="lg:col-span-3 bg-black rounded-3xl overflow-hidden relative shadow-2xl aspect-video border border-gray-200 dark:border-gray-800">
+        <div className="lg:col-span-3 bg-black rounded-3xl overflow-hidden relative shadow-2xl aspect-video border border-gray-200 dark:border-white/[0.08]">
           <canvas ref={videoRef} className="w-full h-full object-contain" />
           
           <div className="absolute top-4 left-4 flex items-center gap-2">
@@ -364,10 +364,10 @@ export default function BrowserStudioPage() {
         </div>
 
         {/* Controls Sidebar */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-6 flex flex-col gap-6 shadow-sm">
+        <div className="bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl p-6 flex flex-col gap-6 shadow-sm">
           
           <div>
-            <h3 className="font-serif font-bold text-gray-950 dark:text-white mb-4 text-base">Device Settings</h3>
+            <h3 className="font-display font-bold text-gray-950 dark:text-white mb-4 text-base">Device Settings</h3>
             
             <div className="space-y-4">
               <div>
@@ -380,7 +380,7 @@ export default function BrowserStudioPage() {
                   )}
                 </div>
                 <select 
-                  className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-2.5 text-xs sm:text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20"
+                  className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl p-2.5 text-xs sm:text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20"
                   value={selectedCamera}
                   onChange={(e) => setSelectedCamera(e.target.value)}
                   disabled={isLive}
@@ -395,7 +395,7 @@ export default function BrowserStudioPage() {
               <div>
                 <label className="block text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-1.5">Microphone</label>
                 <select 
-                  className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-2.5 text-xs sm:text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20"
+                  className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-2xl p-2.5 text-xs sm:text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20"
                   value={selectedMic}
                   onChange={(e) => setSelectedMic(e.target.value)}
                   disabled={isLive}
@@ -409,15 +409,15 @@ export default function BrowserStudioPage() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-gray-100 dark:border-gray-800">
-            <h3 className="font-serif font-bold text-gray-950 dark:text-white mb-1.5 text-base">Public Link</h3>
+          <div className="pt-6 border-t border-gray-100 dark:border-white/[0.08]">
+            <h3 className="font-display font-bold text-gray-950 dark:text-white mb-1.5 text-base">Public Link</h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">Share this link with your audience:</p>
             
             {(() => {
               const viewerUrl = `${window.location.origin}/stream/${user?.name || user?.username}`;
               return (
                 <div className="flex flex-col gap-2">
-                  <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-2xl text-xs text-gray-700 dark:text-gray-300 font-mono break-all select-all border border-gray-200 dark:border-gray-700">
+                  <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-2xl text-xs text-gray-700 dark:text-gray-300 font-mono break-all select-all border border-gray-200 dark:border-white/10">
                     {viewerUrl}
                   </div>
                   <div className="flex gap-2 mt-1">

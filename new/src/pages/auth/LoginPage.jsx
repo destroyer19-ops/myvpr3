@@ -76,53 +76,51 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fcfcfd] dark:bg-gray-950 text-gray-950 dark:text-white flex flex-col justify-between relative overflow-x-hidden transition-colors duration-200">
-      
-      {/* Subtle ambient colorful background glows (matching design references) */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#5b3ee4]/8 dark:bg-[#5b3ee4]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-amber-400/8 dark:bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 left-1/4 w-96 h-96 bg-pink-500/5 dark:bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-main)] flex flex-col justify-between relative overflow-x-clip transition-colors duration-200">
 
-      {/* Top Header / Back Navigation Bar */}
+      {/* Atmospheric glows */}
+      <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-[#6344e7]/15 rounded-full blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/3 -right-32 w-96 h-96 bg-[#f5b942]/10 rounded-full blur-[120px]" />
+
+      {/* Top Header */}
       <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex items-center justify-between relative z-20">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-850 border border-gray-200/80 dark:border-gray-800 backdrop-blur-md shadow-xs transition-all active:scale-95 group focus:outline-none focus:ring-2 focus:ring-[#5b3ee4]"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-300 hover:text-gray-950 dark:hover:text-white bg-white/80 dark:bg-white/[0.06] border border-gray-200/80 dark:border-white/10 backdrop-blur-md transition-all active:scale-95 group"
           aria-label="Return to home page"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           <span>Back to Home</span>
         </Link>
 
-        {/* Theme toggle switch */}
         <button
           type="button"
           onClick={toggleTheme}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-850 border border-gray-200/80 dark:border-gray-800 text-gray-700 dark:text-amber-400 flex items-center justify-center transition-colors shadow-xs outline-none focus:ring-2 focus:ring-[#5b3ee4]"
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200/80 dark:border-white/10 text-gray-700 dark:text-[#f5b942] flex items-center justify-center transition-colors outline-none"
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          {isDark ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />}
+          {isDark ? <Sun className="w-4 h-4 sm:w-5 sm:h-5" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
         </button>
       </header>
 
       {/* Main Login Area */}
       <main className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12 relative z-10">
-        <div className="w-full max-w-[440px] bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-gray-100 dark:border-gray-800 transition-all">
-          
+        <div className="w-full max-w-[440px] bg-white dark:bg-[#11162b] rounded-3xl p-6 sm:p-10 shadow-2xl border border-gray-200 dark:border-white/10 transition-all">
+
           {/* Logo & Headline */}
           <div className="text-center mb-8">
             <Link to="/" className="inline-block mb-3.5 group" aria-label="Virtual Praise Room Home">
-              <img 
-                src="/logo.png" 
-                alt="Virtual Praise Room" 
-                className="h-10 w-auto mx-auto group-hover:scale-105 transition-transform" 
+              <img
+                src="/logo.png"
+                alt="Virtual Praise Room"
+                className="h-10 w-auto mx-auto group-hover:scale-105 transition-transform"
               />
             </Link>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-gray-950 dark:text-white tracking-tight">
               Welcome back
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               Sign in to your Virtual Praise Room account
             </p>
           </div>
@@ -220,9 +218,10 @@ export default function LoginPage() {
 
 function KingsChatIcon() {
   return (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
-      <rect width="24" height="24" rx="6" fill="#8B5CF6" />
-      <path d="M7 8h10M7 12h7M7 16h5" stroke="white" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+    <img
+      src="https://play-lh.googleusercontent.com/UAzEVlICH_Dd6ypK64daC6cEJpwnM79ALFS-vsKldRj57eVkrA_CH1Bf2Zb167vGH4ElsbUblk6ZFECmnFeq"
+      alt="KingsChat"
+      className="w-5 h-5 rounded-md object-cover"
+    />
   )
 }

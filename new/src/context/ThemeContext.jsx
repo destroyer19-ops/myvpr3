@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
-  isDark: false,
+  isDark: true,
 });
 
 export function ThemeProvider({ children }) {
@@ -14,7 +14,7 @@ export function ThemeProvider({ children }) {
     } catch {
       // fallback
     }
-    return 'light'; // PM design references are default light
+    return 'dark'; // Dark-first broadcast & sanctuary aesthetic
   });
 
   useEffect(() => {
@@ -25,6 +25,7 @@ export function ThemeProvider({ children }) {
     }
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {

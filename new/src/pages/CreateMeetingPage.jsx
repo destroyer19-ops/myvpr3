@@ -29,13 +29,13 @@ export default function CreateMeetingPage() {
 
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 pb-28 lg:pb-16 flex justify-center animate-in fade-in duration-300">
-      <div className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl shadow-sm">
+      <div className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl shadow-sm">
         <div className="flex items-center gap-3.5 mb-6">
           <div className="p-3 bg-purple-100 dark:bg-purple-950/60 rounded-2xl text-[#5b3ee4] dark:text-[#a5b4fc]">
             <CalendarDays className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="font-serif text-2xl font-bold text-gray-950 dark:text-white">Create Meeting</h1>
+            <h1 className="font-display text-2xl font-bold text-gray-950 dark:text-white">Create Meeting</h1>
             <p className="text-xs text-gray-400">Launch a live prayer or study session</p>
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function CreateMeetingPage() {
               onChange={(e) => setTitle(e.target.value)}
               required
               placeholder="e.g. Wednesday Bible Study"
-              className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all text-sm"
+              className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all text-sm"
             />
           </div>
           

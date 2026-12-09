@@ -115,7 +115,7 @@ export default function VdoViewerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfcfd] dark:bg-gray-950 text-gray-950 dark:text-white animate-in fade-in duration-300 pb-28 lg:pb-16">
+    <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#070913] text-gray-950 dark:text-white animate-in fade-in duration-300 pb-28 lg:pb-16">
       
       {/* ── Top Bar Notification ───────────────────────────────────── */}
       <div className="bg-gradient-to-r from-[#5b3ee4] via-[#7c5cf7] to-indigo-600 text-white py-2 px-4 text-center text-xs font-medium shadow-xs">
@@ -218,7 +218,7 @@ export default function VdoViewerPage() {
                     <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-[#5b3ee4] flex items-center justify-center mx-auto mb-3">
                       <Lock className="w-6 h-6" />
                     </div>
-                    <h3 className="font-serif font-bold text-lg text-white mb-1">
+                    <h3 className="font-display font-bold text-lg text-white mb-1">
                       Private Broadcast
                     </h3>
                     <p className="text-xs text-gray-400 mb-4">
@@ -256,8 +256,8 @@ export default function VdoViewerPage() {
             </div>
 
             {/* Broadcast Information & Metadata Bar */}
-            <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-100 dark:border-gray-800">
+            <div className="bg-white dark:bg-[#11162b] rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-white/[0.08] shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-100 dark:border-white/[0.08]">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-[#5b3ee4] dark:text-[#a5b4fc] text-xs font-bold uppercase tracking-wider">
@@ -267,7 +267,7 @@ export default function VdoViewerPage() {
                       {cleanStreamId}
                     </span>
                   </div>
-                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white leading-tight">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white leading-tight">
                     {displayTitle} Live Worship Service
                   </h1>
                   <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -300,7 +300,7 @@ export default function VdoViewerPage() {
 
               {/* Service Description */}
               <div className="pt-6">
-                <h3 className="font-serif font-bold text-base text-gray-950 dark:text-white mb-2">
+                <h3 className="font-display font-bold text-base text-gray-950 dark:text-white mb-2">
                   About This Broadcast
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
@@ -320,7 +320,7 @@ export default function VdoViewerPage() {
               <div className="w-11 h-11 rounded-2xl bg-pink-100 dark:bg-pink-900/60 text-[#e11d48] flex items-center justify-center mb-3">
                 <Gift className="w-6 h-6" />
               </div>
-              <h3 className="font-serif font-bold text-xl text-gray-950 dark:text-white mb-1">
+              <h3 className="font-display font-bold text-xl text-gray-950 dark:text-white mb-1">
                 Tithe & Offerings
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
@@ -339,7 +339,7 @@ export default function VdoViewerPage() {
               <div className="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-900/60 text-[#5b3ee4] flex items-center justify-center mb-3">
                 <Heart className="w-6 h-6" />
               </div>
-              <h3 className="font-serif font-bold text-xl text-gray-950 dark:text-white mb-1">
+              <h3 className="font-display font-bold text-xl text-gray-950 dark:text-white mb-1">
                 Give Your Heart to Christ
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
@@ -354,11 +354,11 @@ export default function VdoViewerPage() {
             </div>
 
             {/* Prayer Request Card */}
-            <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+            <div className="bg-white dark:bg-[#11162b] rounded-3xl p-6 border border-gray-100 dark:border-white/[0.08] shadow-sm">
               <div className="w-11 h-11 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center mb-3">
                 <MessageCircle className="w-6 h-6" />
               </div>
-              <h3 className="font-serif font-bold text-lg text-gray-950 dark:text-white mb-1">
+              <h3 className="font-display font-bold text-lg text-gray-950 dark:text-white mb-1">
                 Prayer Request
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">

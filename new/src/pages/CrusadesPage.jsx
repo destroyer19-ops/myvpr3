@@ -6,11 +6,12 @@ import {
   Share2, Copy, Check, Layers, Upload
 } from 'lucide-react';
 import { crusadesApi, videosApi, streamsApi } from '../services/api';
+import MediaCover from '../components/ui/MediaCover';
 
 const STATUS_COLORS = {
   live:      'bg-[#fdf0f4] text-[#e11d48] border-pink-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900',
   scheduled: 'bg-[#eefbf7] text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-400 dark:border-teal-900',
-  draft:     'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700',
+  draft:     'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-white/10',
   ended:     'bg-gray-100 text-gray-500 border-gray-200 dark:bg-gray-800/60 dark:text-gray-400 dark:border-gray-750',
   cancelled: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-900',
 };
@@ -167,23 +168,23 @@ export default function CrusadesPage() {
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 pb-28 lg:pb-16 animate-in fade-in duration-300">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-12">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10">
         <div>
-          <div className="flex items-center gap-2 text-[#5b3ee4] dark:text-[#818cf8] mb-1 font-semibold text-xs tracking-wider uppercase">
+          <div className="flex items-center gap-2 text-[#5b3ee4] dark:text-[#f5b942] mb-1.5 font-bold text-xs tracking-[0.16em] uppercase">
             <Flame className="w-4 h-4" />
             <span>Digital Crusades</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-950 dark:text-white mb-1.5">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-950 dark:text-white mb-1.5">
             My Hosted Events
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">
+          <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base">
             Manage, schedule, and analyse your digital crusades.
           </p>
         </div>
-        
+
         <button
           onClick={() => { resetModal(); setShowCreate(true); }}
-          className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 bg-[#5b3ee4] hover:bg-[#4f2bee] text-white font-semibold py-3 px-6 rounded-full transition-all text-sm shadow-md shadow-indigo-500/20 active:scale-95 cursor-pointer"
+          className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] font-bold py-3 px-6 rounded-full transition-all text-sm shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create New Event
         </button>
@@ -191,7 +192,7 @@ export default function CrusadesPage() {
 
       {loading ? (
         <div className="flex justify-center py-24">
-          <div className="w-10 h-10 border-4 border-gray-100 dark:border-gray-800 border-t-[#5b3ee4] rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-gray-100 dark:border-white/[0.08] border-t-[#5b3ee4] rounded-full animate-spin" />
         </div>
       ) : allEmpty ? (
         <EmptyState onCreateClick={() => { resetModal(); setShowCreate(true); }} />
@@ -233,11 +234,11 @@ export default function CrusadesPage() {
       {/* ── Create Crusade Modal ────────────────────────────────── */}
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl w-full max-w-xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+          <div className="bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl w-full max-w-xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
             {/* Modal header */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800 shrink-0">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-white/[0.08] shrink-0">
               <div>
-                <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white flex items-center gap-2">
+                <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white flex items-center gap-2">
                   <Flame className="w-5 h-5 text-[#5b3ee4]" /> Create New Event
                 </h3>
                 <div className="flex flex-wrap gap-1.5 mt-3">
@@ -284,7 +285,7 @@ export default function CrusadesPage() {
                     <input
                       type="text" name="title" value={form.title} onChange={handleFormChange} required
                       placeholder="e.g. Healing & Deliverance Crusade"
-                      className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all placeholder-gray-400 text-sm"
+                      className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all placeholder-gray-400 text-sm"
                     />
                   </div>
                   <div>
@@ -294,7 +295,7 @@ export default function CrusadesPage() {
                     <textarea
                       name="description" value={form.description} onChange={handleFormChange} required rows={3}
                       placeholder="What is this event about? Who should attend?"
-                      className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all resize-none placeholder-gray-400 text-sm"
+                      className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all resize-none placeholder-gray-400 text-sm"
                     />
                   </div>
                 </div>
@@ -313,7 +314,7 @@ export default function CrusadesPage() {
                           className={`py-2 px-3 rounded-full text-xs font-semibold transition-all border ${
                             sourceType === tab.id 
                               ? 'bg-[#5b3ee4] border-[#5b3ee4] text-white' 
-                              : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300'
+                              : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300'
                           }`}
                         >
                           {tab.label}
@@ -328,7 +329,7 @@ export default function CrusadesPage() {
                       <input
                         type="url" name="video_url" value={form.video_url} onChange={handleFormChange}
                         placeholder="https://youtube.com/watch?v=... or https://..."
-                        className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all placeholder-gray-400 text-sm"
+                        className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 transition-all placeholder-gray-400 text-sm"
                       />
                     </div>
                   )}
@@ -340,7 +341,7 @@ export default function CrusadesPage() {
                       ) : (
                         <select
                           name="video_url" value={form.video_url} onChange={handleFormChange}
-                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
+                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
                         >
                           <option value="">Select a video...</option>
                           {vodList.map(v => (
@@ -358,7 +359,7 @@ export default function CrusadesPage() {
                       ) : (
                         <select
                           name="video_url" value={form.video_url} onChange={handleFormChange}
-                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
+                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
                         >
                           <option value="">Select a channel...</option>
                           {liveTvList.map(ch => (
@@ -377,7 +378,7 @@ export default function CrusadesPage() {
                   <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1">Event E-Card / Flyer (Optional)</label>
                   <p className="text-xs text-gray-400 mb-3">Upload an image to represent your crusade on the platform and social cards.</p>
                   
-                  <label className="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors relative overflow-hidden group">
+                  <label className="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-gray-200 dark:border-white/10 rounded-2xl bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors relative overflow-hidden group">
                     {ecardPreview ? (
                       <>
                         <img src={ecardPreview} alt="E-card preview" className="w-full h-full object-cover" />
@@ -433,14 +434,14 @@ export default function CrusadesPage() {
                           <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1.5">Start Date & Time <span className="text-red-500">*</span></label>
                           <input
                             type="datetime-local" name="start_time" value={form.start_time} onChange={handleFormChange}
-                            className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
+                            className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
                           />
                         </div>
                         <div>
                           <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1.5">End Date & Time <span className="text-gray-400 text-xs">(optional)</span></label>
                           <input
                             type="datetime-local" name="end_time" value={form.end_time} onChange={handleFormChange}
-                            className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
+                            className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
                           />
                         </div>
                       </div>
@@ -448,7 +449,7 @@ export default function CrusadesPage() {
                         <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1.5">Timezone</label>
                         <select
                           name="timezone" value={form.timezone} onChange={handleFormChange}
-                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
+                          className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-gray-950 dark:text-white px-4 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 text-sm"
                         >
                           {TIMEZONES.map(tz => (
                             <option key={tz} value={tz}>{tz}</option>
@@ -469,11 +470,11 @@ export default function CrusadesPage() {
             </div>
 
             {/* Modal footer */}
-            <div className="p-4 sm:p-6 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between gap-3 bg-gray-50/50 dark:bg-gray-850 shrink-0">
+            <div className="p-4 sm:p-6 border-t border-gray-100 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-gray-50/50 dark:bg-white/[0.04] shrink-0">
               {step > 1 ? (
                 <button
                   type="button" onClick={() => setStep(s => s - 1)}
-                  className="px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full hover:bg-gray-50 transition-colors"
+                  className="px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-white/10 rounded-full hover:bg-gray-50 transition-colors"
                 >
                   ← Back
                 </button>
@@ -514,36 +515,37 @@ export default function CrusadesPage() {
 function Section({ title, icon, crusades, navigate, onCopy, copiedCode }) {
   return (
     <div>
-      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-5 flex items-center gap-2">
+      <h2 className="font-display text-xl sm:text-2xl font-bold text-gray-950 dark:text-white mb-5 flex items-center gap-2.5">
         {icon} {title}
       </h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {crusades.map((c, i) => (
-          <CrusadeCard key={c.code || i} crusade={c} navigate={navigate} onCopy={onCopy} copiedCode={copiedCode} />
+          <CrusadeCard key={c.code || c.crusade_code || i} crusade={c} index={i} navigate={navigate} onCopy={onCopy} copiedCode={copiedCode} />
         ))}
       </div>
     </div>
   );
 }
 
-function CrusadeCard({ crusade, navigate, onCopy, copiedCode }) {
+function CrusadeCard({ crusade, index = 0, navigate, onCopy, copiedCode }) {
   const status = crusade.status || (crusade.is_active ? 'live' : 'ended');
   const code = crusade.code || crusade.crusade_code;
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col hover:shadow-md transition-all group">
+    <div className="bg-white dark:bg-[#11162b] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] hover:border-[#f5b942]/40 overflow-clip flex flex-col transition-all group">
       {/* Thumbnail area */}
-      <div className="h-40 bg-gradient-to-br from-[#5b3ee4] to-[#3b1fb8] relative flex items-center justify-center overflow-hidden">
-        {crusade.thumbnail_url ? (
-          <img src={crusade.thumbnail_url} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Crusade E-Card" />
-        ) : (
-          <div className="flex flex-col items-center justify-center text-white/50">
-            <Video className="w-10 h-10 mb-1" />
-            <span className="text-xs font-serif font-bold text-white/80">Digital Crusade</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        <div className={`absolute top-3 left-3 text-[11px] font-bold px-3 py-1 rounded-full border shadow-2xs ${STATUS_COLORS[status] || STATUS_COLORS.draft}`}>
+      <div className="h-44 relative overflow-clip">
+        <MediaCover
+          src={crusade.thumbnail_url}
+          title={crusade.title || 'Digital Crusade'}
+          badge={STATUS_LABELS[status] || status}
+          variant={index}
+          showFallbackTitle={!crusade.thumbnail_url}
+          className="w-full h-full"
+          imgClassName="group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070913]/80 via-transparent to-transparent" />
+        <div className={`absolute top-3 left-3 text-[11px] font-bold px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md ${STATUS_COLORS[status] || STATUS_COLORS.draft}`}>
           {status === 'live' && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-pulse mr-1.5" />}
           {STATUS_LABELS[status] || status}
         </div>
@@ -551,10 +553,10 @@ function CrusadeCard({ crusade, navigate, onCopy, copiedCode }) {
 
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="font-bold text-base text-gray-950 dark:text-white mb-1.5 line-clamp-2 leading-snug group-hover:text-[#5b3ee4] transition-colors">
+          <h3 className="font-display font-bold text-base text-gray-950 dark:text-white mb-1.5 line-clamp-2 leading-snug group-hover:text-[#5b3ee4] dark:group-hover:text-[#f5b942] transition-colors">
             {crusade.title || 'Untitled Event'}
           </h3>
-          <p className="text-gray-400 dark:text-gray-500 text-xs flex items-center gap-1.5 mb-4 font-medium">
+          <p className="text-slate-400 text-xs flex items-center gap-1.5 mb-4 font-medium">
             <Calendar className="w-3.5 h-3.5" />
             {crusade.startTime
               ? new Date(crusade.startTime).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -562,27 +564,32 @@ function CrusadeCard({ crusade, navigate, onCopy, copiedCode }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+        <div className="flex items-center gap-2 pt-3 border-t border-gray-100 dark:border-white/[0.07]">
           <button
-            onClick={() => navigate(`/crusade/${code}`)}
-            className="flex-1 py-2.5 rounded-full bg-[#5b3ee4] hover:bg-[#4f2bee] text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer"
+            onClick={() => code && navigate(`/crusade/${code}`)}
+            disabled={!code}
+            className="flex-1 py-2.5 rounded-full bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer disabled:opacity-40"
           >
-            <Play className="w-3.5 h-3.5 fill-white" /> Open
+            <Play className="w-3.5 h-3.5 fill-[#070913]" /> Open Room
           </button>
-          <Link
-            to={`/crusades/${code}/analytics`}
-            className="py-2.5 px-3.5 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-750 text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors flex items-center gap-1"
-            title="Analytics"
-          >
-            <BarChart2 className="w-3.5 h-3.5" />
-          </Link>
-          <button
-            onClick={() => onCopy(code)}
-            title="Copy viewer link"
-            className="py-2.5 px-3.5 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-750 text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
-          >
-            {copiedCode === code ? <Check className="w-3.5 h-3.5 text-teal-600" /> : <Share2 className="w-3.5 h-3.5" />}
-          </button>
+          {code && (
+            <Link
+              to={`/crusades/${code}/analytics`}
+              className="py-2.5 px-3.5 rounded-full bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.12] text-gray-700 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1"
+              title="Analytics"
+            >
+              <BarChart2 className="w-3.5 h-3.5" />
+            </Link>
+          )}
+          {code && (
+            <button
+              onClick={() => onCopy(code)}
+              title="Copy viewer link"
+              className="py-2.5 px-3.5 rounded-full bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.12] text-gray-700 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+            >
+              {copiedCode === code ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -591,17 +598,17 @@ function CrusadeCard({ crusade, navigate, onCopy, copiedCode }) {
 
 function EmptyState({ onCreateClick }) {
   return (
-    <div className="flex flex-col items-center justify-center py-20 sm:py-24 text-center">
-      <div className="w-20 h-20 rounded-3xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-center mb-5 text-[#5b3ee4]">
+    <div className="flex flex-col items-center justify-center py-20 text-center">
+      <div className="w-20 h-20 rounded-3xl bg-[#f5b942]/15 border border-[#f5b942]/30 flex items-center justify-center mb-5 text-[#f5b942]">
         <Flame className="w-10 h-10" />
       </div>
-      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2">No hosted events yet</h2>
-      <p className="text-gray-500 dark:text-gray-400 max-w-md mb-6 text-sm leading-relaxed">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2">No hosted events yet</h2>
+      <p className="text-slate-500 dark:text-slate-400 max-w-md mb-6 text-sm leading-relaxed">
         Create your first Digital Crusade to broadcast a live service, prayer session, or special event to your audience — no technical setup required.
       </p>
       <button
         onClick={onCreateClick}
-        className="inline-flex items-center gap-2 bg-[#5b3ee4] hover:bg-[#4f2bee] text-white font-semibold py-3 px-8 rounded-full transition-all text-sm shadow-md shadow-indigo-500/20 active:scale-95 cursor-pointer"
+        className="inline-flex items-center gap-2 bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] font-bold py-3 px-8 rounded-full transition-all text-sm shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
       >
         <Plus className="w-4 h-4" /> Create Your First Event
       </button>

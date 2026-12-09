@@ -393,7 +393,7 @@ export default function VdoStudioPage() {
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-28 lg:pb-16 animate-in fade-in duration-300 w-full min-w-0">
       
       {/* ── 1. Page Header ────────────────────────────────────────────── */}
-      <div className="mb-6 sm:mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-5">
+      <div className="mb-6 sm:mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 dark:border-white/[0.08] pb-5">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
@@ -404,7 +404,7 @@ export default function VdoStudioPage() {
               Direct Browser Broadcasting
             </span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-gray-950 dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-950 dark:text-white">
             MyVPR Browser Studio
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1 max-w-2xl">
@@ -477,7 +477,7 @@ export default function VdoStudioPage() {
                 <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-indigo-900/60 to-purple-900/60 border border-indigo-500/30 flex items-center justify-center mb-4 text-indigo-300 shadow-xl">
                   <VideoOff className="w-8 h-8 text-indigo-400" />
                 </div>
-                <h3 className="font-serif font-bold text-xl text-white mb-1">
+                <h3 className="font-display font-bold text-xl text-white mb-1">
                   Camera is Turned Off
                 </h3>
                 <p className="text-gray-400 text-xs sm:text-sm max-w-xs mb-4">
@@ -497,7 +497,7 @@ export default function VdoStudioPage() {
             {isBroadcasting && connectionState === 'connecting' && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 backdrop-blur-xs text-center p-6 z-10 animate-in fade-in">
                 <div className="w-12 h-12 rounded-full border-3 border-white/20 border-t-[#5b3ee4] animate-spin mb-4" />
-                <h3 className="font-serif font-bold text-xl text-white mb-1">
+                <h3 className="font-display font-bold text-xl text-white mb-1">
                   Connecting to Broadcast...
                 </h3>
                 <p className="text-gray-400 text-xs sm:text-sm">
@@ -520,7 +520,7 @@ export default function VdoStudioPage() {
                 <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
                   <AlertCircle className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif font-bold text-xl text-white mb-2">
+                <h3 className="font-display font-bold text-xl text-white mb-2">
                   Camera Access Required
                 </h3>
                 <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
@@ -542,7 +542,7 @@ export default function VdoStudioPage() {
                 <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 flex items-center justify-center mb-4">
                   <VideoOff className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif font-bold text-xl text-white mb-2">
+                <h3 className="font-display font-bold text-xl text-white mb-2">
                   Camera Unavailable
                 </h3>
                 <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
@@ -695,7 +695,7 @@ export default function VdoStudioPage() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* ── Card 1: Share Your Broadcast ───────────────────────── */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-7 border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-6 sm:p-7 border border-gray-100 dark:border-white/[0.08] shadow-sm space-y-4">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -704,7 +704,7 @@ export default function VdoStudioPage() {
                     {isBroadcasting ? 'Live Link' : 'Congregation Link'}
                   </span>
                 </div>
-                <h2 className="font-serif font-bold text-xl text-gray-950 dark:text-white">
+                <h2 className="font-display font-bold text-xl text-gray-950 dark:text-white">
                   Share Your Broadcast
                 </h2>
               </div>
@@ -727,7 +727,7 @@ export default function VdoStudioPage() {
                   type="text"
                   readOnly
                   value={myvprViewerUrl}
-                  className="w-full pl-3.5 pr-24 py-3 rounded-2xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-900 dark:text-white select-all outline-none"
+                  className="w-full pl-3.5 pr-24 py-3 rounded-2xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white select-all outline-none"
                 />
                 <button
                   type="button"
@@ -766,7 +766,7 @@ export default function VdoStudioPage() {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="w-full py-2.5 px-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-[#5b3ee4]" />
               <span>Share Link with Audience</span>
@@ -774,8 +774,8 @@ export default function VdoStudioPage() {
           </div>
 
           {/* ── Card 2: Broadcast Settings & Device Selection ─────── */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-7 border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-950 dark:text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-6 sm:p-7 border border-gray-100 dark:border-white/[0.08] shadow-sm space-y-4">
+            <h3 className="font-display font-bold text-lg text-gray-950 dark:text-white flex items-center gap-2">
               <Settings className="w-4 h-4 text-gray-400" /> Broadcast Settings
             </h3>
 
@@ -790,7 +790,7 @@ export default function VdoStudioPage() {
                 value={streamId}
                 onChange={e => setStreamId(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
                 placeholder="e.g. sunday_service"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 disabled:opacity-50"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#5b3ee4]/20 disabled:opacity-50"
               />
               <p className="text-[10px] text-gray-400 mt-1">
                 Letters, numbers, and underscores only. Used in your watch link.
@@ -808,7 +808,7 @@ export default function VdoStudioPage() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="Leave blank for public stream"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs text-gray-900 dark:text-white outline-none disabled:opacity-50"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-xs text-gray-900 dark:text-white outline-none disabled:opacity-50"
               />
             </div>
 
@@ -830,7 +830,7 @@ export default function VdoStudioPage() {
                     className={`py-2 px-3 rounded-xl text-center border transition-all cursor-pointer disabled:opacity-50 ${
                       quality === q.id
                         ? 'bg-purple-50 dark:bg-purple-950/60 border-[#5b3ee4] text-[#5b3ee4] dark:text-[#a5b4fc] font-bold shadow-2xs'
-                        : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300'
+                        : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-gray-300'
                     }`}
                   >
                     <p className="text-xs font-semibold">{q.label}</p>
@@ -851,7 +851,7 @@ export default function VdoStudioPage() {
                     disabled={isBroadcasting}
                     value={selectedVideoDevice}
                     onChange={e => handleVideoDeviceChange(e.target.value)}
-                    className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-900 dark:text-white outline-none cursor-pointer disabled:opacity-50"
+                    className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-900 dark:text-white outline-none cursor-pointer disabled:opacity-50"
                   >
                     {videoDevices.map(d => (
                       <option key={d.deviceId} value={d.deviceId}>
@@ -874,7 +874,7 @@ export default function VdoStudioPage() {
                     disabled={isBroadcasting}
                     value={selectedAudioDevice}
                     onChange={e => handleAudioDeviceChange(e.target.value)}
-                    className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-900 dark:text-white outline-none cursor-pointer disabled:opacity-50"
+                    className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-900 dark:text-white outline-none cursor-pointer disabled:opacity-50"
                   >
                     {audioDevices.map(d => (
                       <option key={d.deviceId} value={d.deviceId}>
@@ -888,7 +888,7 @@ export default function VdoStudioPage() {
             )}
 
             {/* Collapsible Advanced OBS Source */}
-            <div className="pt-2 border-t border-gray-100 dark:border-gray-800">
+            <div className="pt-2 border-t border-gray-100 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setShowAdvancedSettings(!showAdvancedSettings)}
@@ -902,7 +902,7 @@ export default function VdoStudioPage() {
               </button>
 
               {showAdvancedSettings && (
-                <div className="mt-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-xs space-y-2 animate-in fade-in">
+                <div className="mt-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-white/10 text-xs space-y-2 animate-in fade-in">
                   <p className="text-[11px] text-gray-500 dark:text-gray-400">
                     Paste this link as a Browser Source in OBS Studio to mix your browser camera into a live production switcher:
                   </p>
@@ -911,7 +911,7 @@ export default function VdoStudioPage() {
                       type="text"
                       readOnly
                       value={obsUrl}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-[11px] font-mono text-gray-700 dark:text-gray-300 select-all outline-none"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300 select-all outline-none"
                     />
                     <button
                       type="button"

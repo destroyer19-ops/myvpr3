@@ -72,14 +72,14 @@ export default function OnboardingModal({ user }) {
                 <button
                   key={item.id}
                   onClick={() => handleInterestToggle(item.id)}
-                  className={`p-4 rounded-xl border-2 text-left flex flex-col items-center gap-2 transition-all ${
-                    isSelected 
-                      ? 'border-[var(--color-brand-accent)] bg-blue-50 dark:bg-blue-950/40' 
-                      : 'border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 bg-white dark:bg-gray-800'
+                  className={`p-4 rounded-2xl border text-left flex flex-col items-center gap-2 transition-all cursor-pointer ${
+                    isSelected
+                      ? 'border-[#f5b942] bg-[#f5b942]/10'
+                      : 'border-gray-200 dark:border-white/10 hover:border-[#f5b942]/40 bg-gray-50 dark:bg-white/[0.04]'
                   }`}
                 >
-                  <Icon className={`w-6 h-6 ${isSelected ? 'text-[var(--color-brand-accent)]' : 'text-gray-400'}`} />
-                  <span className={`text-sm font-semibold ${isSelected ? 'text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-300'}`}>
+                  <Icon className={`w-6 h-6 ${isSelected ? 'text-[#5b3ee4] dark:text-[#f5b942]' : 'text-slate-400'}`} />
+                  <span className={`text-sm font-semibold ${isSelected ? 'text-gray-950 dark:text-white' : 'text-slate-600 dark:text-slate-300'}`}>
                     {item.label}
                   </span>
                 </button>
@@ -111,13 +111,13 @@ export default function OnboardingModal({ user }) {
   const currentStep = steps[step];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
-      <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-500">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden relative">
+
         {/* Close Button */}
-        <button 
+        <button
           onClick={closeAndSave}
-          className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 bg-gray-100 dark:bg-gray-800 rounded-full transition-colors"
+          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-white/[0.08] rounded-full transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -131,13 +131,13 @@ export default function OnboardingModal({ user }) {
         <div className="p-6 pt-0 flex flex-col gap-4">
           <div className="flex justify-center gap-2 mb-2">
             {steps.map((_, i) => (
-              <div 
-                key={i} 
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === step ? 'w-8 bg-[var(--color-brand-accent)]' : 'w-2 bg-gray-200 dark:bg-gray-700'}`} 
+              <div
+                key={i}
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === step ? 'w-8 bg-[#f5b942]' : 'w-2 bg-gray-200 dark:bg-white/15'}`}
               />
             ))}
           </div>
-          
+
           <button
             onClick={() => {
               if (step < steps.length - 1) {
@@ -146,7 +146,7 @@ export default function OnboardingModal({ user }) {
                 closeAndSave();
               }
             }}
-            className="w-full bg-[var(--color-brand-primary)] text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+            className="w-full bg-[#f5b942] hover:bg-[#ffd166] text-[#070913] py-3.5 rounded-full font-bold flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
           >
             {step < steps.length - 1 ? (
               <>Continue <ChevronRight className="w-5 h-5" /></>

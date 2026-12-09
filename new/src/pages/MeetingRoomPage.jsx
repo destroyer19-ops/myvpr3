@@ -41,7 +41,7 @@ export default function MeetingRoomPage() {
   if (loading) {
     return (
       <div className="flex flex-col justify-center items-center min-h-[70vh]">
-        <div className="w-10 h-10 border-4 border-gray-100 dark:border-gray-800 border-t-[#5b3ee4] rounded-full animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 border-gray-100 dark:border-white/[0.08] border-t-[#5b3ee4] rounded-full animate-spin mb-4" />
         <p className="text-gray-500 dark:text-gray-400 font-medium text-sm">Connecting to virtual room...</p>
       </div>
     );
@@ -50,9 +50,9 @@ export default function MeetingRoomPage() {
   if (error || !meeting) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center animate-in fade-in duration-300">
-        <div className="bg-white dark:bg-gray-900 p-8 sm:p-12 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
+        <div className="bg-white dark:bg-[#11162b] p-8 sm:p-12 rounded-3xl border border-gray-100 dark:border-white/[0.08] shadow-sm">
           <ShieldAlert className="w-12 h-12 text-rose-500 mx-auto mb-4" />
-          <h2 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-2">Access Denied</h2>
+          <h2 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-2">Access Denied</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{error}</p>
           <Link to="/dashboard" className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#5b3ee4] hover:bg-[#4f2bee] text-white rounded-full text-sm font-semibold transition-all">
             ← Return to Dashboard
@@ -73,7 +73,7 @@ export default function MeetingRoomPage() {
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-serif text-xl sm:text-2xl font-bold text-gray-950 dark:text-white flex items-center gap-2">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-gray-950 dark:text-white flex items-center gap-2">
                 {meeting.title || 'Virtual Praise Room'}
               </h1>
               <span className="px-2.5 py-0.5 bg-indigo-50 text-[#5b3ee4] dark:bg-indigo-950/60 dark:text-[#a5b4fc] text-[10px] font-bold uppercase rounded-full tracking-wider">
@@ -118,7 +118,7 @@ export default function MeetingRoomPage() {
       </div>
 
       {/* Room Container */}
-      <div className="flex-1 bg-black rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800 relative">
+      <div className="flex-1 bg-black rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-white/[0.08] relative">
         <iframe
           src={roomUrl}
           allow="camera; microphone; fullscreen; display-capture; autoplay"

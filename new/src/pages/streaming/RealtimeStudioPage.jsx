@@ -164,8 +164,8 @@ export default function RealtimeStudioPage() {
     <div className="max-w-6xl mx-auto p-4 lg:p-8 relative animate-in fade-in duration-300 pb-28 lg:pb-16 text-gray-950 dark:text-white">
       {setupState !== 'ready' && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm rounded-3xl">
-          <div className="max-w-md w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-8 text-center shadow-2xl">
-            <h2 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-3">Real-Time Studio Setup</h2>
+          <div className="max-w-md w-full bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl p-8 text-center shadow-2xl">
+            <h2 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-3">Real-Time Studio Setup</h2>
             {setupState === 'initial' && (
               <>
                 <p className="text-gray-600 dark:text-gray-400 mb-8 text-sm leading-relaxed">
@@ -195,7 +195,7 @@ export default function RealtimeStudioPage() {
 
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-1.5 tracking-tight">Real-Time Studio (Test)</h1>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-1.5 tracking-tight">Real-Time Studio (Test)</h1>
           <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">Low-latency WebRTC broadcasting.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -220,7 +220,7 @@ export default function RealtimeStudioPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-        <div className="lg:col-span-3 bg-black rounded-3xl overflow-hidden relative shadow-2xl aspect-video border border-gray-200 dark:border-gray-800">
+        <div className="lg:col-span-3 bg-black rounded-3xl overflow-hidden relative shadow-2xl aspect-video border border-gray-200 dark:border-white/[0.08]">
           <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-contain" />
           {isLive && (
             <div className="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider animate-pulse flex items-center gap-2 shadow-lg">
@@ -233,14 +233,14 @@ export default function RealtimeStudioPage() {
             </div>
           )}
         </div>
-        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-6 flex flex-col gap-6 shadow-sm">
+        <div className="bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl p-6 flex flex-col gap-6 shadow-sm">
           <div className="pt-2">
-            <h3 className="font-serif font-bold text-gray-950 dark:text-white mb-2 text-base">Public Link</h3>
+            <h3 className="font-display font-bold text-gray-950 dark:text-white mb-2 text-base">Public Link</h3>
             {(() => {
               const viewerUrl = `${window.location.origin}/watch/realtime-test/${user?.username}`;
               return (
                 <div className="flex flex-col gap-2">
-                  <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-2xl text-xs text-gray-700 dark:text-gray-300 font-mono break-all select-all border border-gray-200 dark:border-gray-700">
+                  <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-2xl text-xs text-gray-700 dark:text-gray-300 font-mono break-all select-all border border-gray-200 dark:border-white/10">
                     {viewerUrl}
                   </div>
                   <Button 
@@ -258,7 +258,7 @@ export default function RealtimeStudioPage() {
             })()}
           </div>
           
-          <div className="pt-6 border-t border-gray-100 dark:border-gray-800">
+          <div className="pt-6 border-t border-gray-100 dark:border-white/[0.08]">
              <h3 className="font-semibold text-white mb-2 text-sm uppercase tracking-wider">Status</h3>
              <div className="space-y-3">
                <div className="flex justify-between items-center text-sm">

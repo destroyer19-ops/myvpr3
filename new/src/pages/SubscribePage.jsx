@@ -289,9 +289,9 @@ export default function SubscribePage() {
       {/* ── Verification Banner / Modal State ─────────────────────────────── */}
       {verifyingPayment && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border border-gray-100 dark:border-gray-800">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border border-gray-100 dark:border-white/[0.08]">
             <Loader2 className="w-12 h-12 text-[#5b3ee4] animate-spin mx-auto mb-4" />
-            <h3 className="font-serif text-2xl font-bold mb-2">Verifying Your Payment</h3>
+            <h3 className="font-display text-2xl font-bold mb-2">Verifying Your Payment</h3>
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               Please wait while we confirm your transaction with Squad...
             </p>
@@ -308,7 +308,7 @@ export default function SubscribePage() {
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div>
-                <h4 className="font-serif text-xl font-bold text-emerald-950 dark:text-emerald-100">
+                <h4 className="font-display text-xl font-bold text-emerald-950 dark:text-emerald-100">
                   Payment Confirmed & Subscription Active!
                 </h4>
                 <p className="text-sm text-emerald-700 dark:text-emerald-300 mt-0.5">
@@ -377,7 +377,7 @@ export default function SubscribePage() {
                   const targetPlan = plans.find(p => p.plan_code === 'member_annual') || plans[1];
                   handleSelectPlan(targetPlan);
                 }}
-                className="w-full md:w-auto px-5 py-2.5 rounded-full bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xs font-semibold border border-gray-200 dark:border-gray-700 transition-all cursor-pointer shadow-sm text-center"
+                className="w-full md:w-auto px-5 py-2.5 rounded-full bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xs font-semibold border border-gray-200 dark:border-white/10 transition-all cursor-pointer shadow-sm text-center"
               >
                 Extend or Upgrade Plan
               </button>
@@ -392,26 +392,26 @@ export default function SubscribePage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-3xl mx-auto relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5b942]/10 border border-[#f5b942]/30 text-[#b45309] dark:text-[#f5b942] text-xs font-bold uppercase tracking-[0.14em] mb-6">
             <Sparkles className="w-3.5 h-3.5" />
-            Transparent Pricing • Instant Squad Gateway Activation
+            Transparent Pricing • Instant Squad Activation
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-950 dark:text-white leading-[1.15]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-950 dark:text-white leading-[1.1]">
             Worship without boundaries.
           </h1>
-          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Experience uncompressed praise broadcasts, host digital crusades with up to 5,000 worshippers, and explore our complete ministry library.
           </p>
 
           {/* Billing Interval Toggle (Monthly vs Annual) */}
-          <div className="mt-8 sm:mt-10 inline-flex items-center p-1.5 rounded-full bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700">
+          <div className="mt-8 sm:mt-10 inline-flex items-center p-1.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10">
             <button
               onClick={() => setBillingInterval('month')}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 billingInterval === 'month'
-                  ? 'bg-white dark:bg-gray-900 text-gray-950 dark:text-white shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#f5b942] text-gray-950 dark:text-[#070913] font-bold shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               Monthly Billing
@@ -420,12 +420,12 @@ export default function SubscribePage() {
               onClick={() => setBillingInterval('year')}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 billingInterval === 'year'
-                  ? 'bg-white dark:bg-gray-900 text-gray-950 dark:text-white shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#f5b942] text-gray-950 dark:text-[#070913] font-bold shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               <span>Annual Billing</span>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
                 2 Mo Free
               </span>
             </button>
@@ -451,15 +451,15 @@ export default function SubscribePage() {
               return (
                 <div
                   key={plan.id || plan.plan_code}
-                  className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                  className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-clip ${
                     isFeatured
-                      ? 'bg-white dark:bg-gray-900 border-2 border-[#5b3ee4] shadow-xl md:-translate-y-2'
-                      : 'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md'
+                      ? 'bg-white dark:bg-[#11162b] border-2 border-[#f5b942] shadow-2xl md:-translate-y-2'
+                      : 'bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/[0.08] shadow-sm hover:border-[#f5b942]/40'
                   }`}
                 >
                   {/* Highlighted Badge */}
                   {plan.badge_text && (
-                    <div className="absolute top-0 right-0 bg-[#5b3ee4] text-white text-[11px] font-bold px-4 py-1 rounded-bl-xl uppercase tracking-wider shadow-sm">
+                    <div className="absolute top-0 right-0 bg-[#f5b942] text-[#070913] text-[11px] font-bold px-4 py-1 rounded-bl-xl uppercase tracking-wider shadow-sm">
                       {plan.badge_text}
                     </div>
                   )}
@@ -476,7 +476,7 @@ export default function SubscribePage() {
                           <Zap className="w-6 h-6 text-blue-600" />
                         )}
                       </div>
-                      <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white">
+                      <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white">
                         {plan.name}
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1 min-h-[38px] leading-relaxed">
@@ -485,9 +485,9 @@ export default function SubscribePage() {
                     </div>
 
                     {/* Price Block */}
-                    <div className="pb-6 mb-6 border-b border-gray-100 dark:border-gray-800">
+                    <div className="pb-6 mb-6 border-b border-gray-100 dark:border-white/[0.08]">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-serif text-3xl sm:text-4xl font-black text-gray-950 dark:text-white">
+                        <span className="font-display text-3xl sm:text-4xl font-black text-gray-950 dark:text-white">
                           {priceDisplay}
                         </span>
                         <span className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
@@ -551,9 +551,9 @@ export default function SubscribePage() {
       </section>
 
       {/* ── Feature Comparison Table (Netflix / Prime style) ────────────────── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-100 dark:border-gray-800">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-100 dark:border-white/[0.08]">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="font-serif text-3xl font-bold text-gray-950 dark:text-white">
+          <h2 className="font-display text-3xl font-bold text-gray-950 dark:text-white">
             Compare Plan Features
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
@@ -561,11 +561,11 @@ export default function SubscribePage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+        <div className="bg-white dark:bg-[#11162b] rounded-3xl border border-gray-200 dark:border-white/[0.08] overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40">
+                <tr className="border-b border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-gray-800/40">
                   <th className="py-4 px-6 font-semibold text-gray-950 dark:text-white">Feature</th>
                   <th className="py-4 px-6 font-semibold text-gray-950 dark:text-white text-center">Free Worship</th>
                   <th className="py-4 px-6 font-semibold text-[#5b3ee4] dark:text-purple-400 text-center">Premium Member</th>
@@ -617,8 +617,8 @@ export default function SubscribePage() {
 
       {/* ── Trust & FAQ Section ────────────────────────────────────────────── */}
       <section className="max-w-4xl mx-auto px-4 pb-24">
-        <div className="bg-gray-50 dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-200 dark:border-gray-800">
-          <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-6 text-center">
+        <div className="bg-gray-50 dark:bg-[#11162b] rounded-3xl p-6 sm:p-10 border border-gray-200 dark:border-white/[0.08]">
+          <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-6 text-center">
             Frequently Asked Questions
           </h3>
           <div className="space-y-6">
@@ -653,13 +653,13 @@ export default function SubscribePage() {
       {/* ── Checkout Modal ─────────────────────────────────────────────────── */}
       {checkoutModalOpen && selectedPlan && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-900 rounded-3xl max-w-xl w-full shadow-2xl border border-gray-100 dark:border-gray-800 overflow-hidden my-8 animate-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#11162b] rounded-3xl max-w-xl w-full shadow-2xl border border-gray-100 dark:border-white/[0.08] overflow-hidden my-8 animate-in zoom-in-95 duration-200">
             
             {/* Modal Header */}
-            <div className="p-6 sm:p-8 pb-4 flex items-center justify-between border-b border-gray-100 dark:border-gray-800">
+            <div className="p-6 sm:p-8 pb-4 flex items-center justify-between border-b border-gray-100 dark:border-white/[0.08]">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#5b3ee4] dark:text-purple-400">Checkout</span>
-                <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mt-0.5">
+                <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white mt-0.5">
                   Complete Your Subscription
                 </h3>
               </div>
@@ -679,7 +679,7 @@ export default function SubscribePage() {
                 <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/60 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h4 className="font-serif text-2xl font-bold mb-2">Proof Uploaded Successfully</h4>
+                <h4 className="font-display text-2xl font-bold mb-2">Proof Uploaded Successfully</h4>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-sm mx-auto">
                   Your manual payment receipt has been submitted and is currently pending administrator verification.
                 </p>
@@ -704,7 +704,7 @@ export default function SubscribePage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="font-serif text-2xl font-black text-gray-950 dark:text-white">
+                    <span className="font-display text-2xl font-black text-gray-950 dark:text-white">
                       ₦{Number(selectedPlan.price).toLocaleString()}
                     </span>
                     <span className="text-xs text-gray-500 block">NGN</span>
@@ -712,7 +712,7 @@ export default function SubscribePage() {
                 </div>
 
                 {/* Payment Method Selector Tabs */}
-                <div className="flex border-b border-gray-200 dark:border-gray-800 mb-6">
+                <div className="flex border-b border-gray-200 dark:border-white/[0.08] mb-6">
                   <button
                     onClick={() => setPaymentMethod('squad')}
                     className={`pb-3 px-4 font-semibold text-xs sm:text-sm border-b-2 transition-all cursor-pointer ${
@@ -758,7 +758,7 @@ export default function SubscribePage() {
                     </div>
 
                     {/* Gift Option Toggle */}
-                    <div className="p-3 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-gray-100 dark:border-gray-800">
+                    <div className="p-3 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-gray-100 dark:border-white/[0.08]">
                       <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-700 dark:text-gray-300">
                         <input
                           type="checkbox"
@@ -775,14 +775,14 @@ export default function SubscribePage() {
                             placeholder="Recipient's Username or Email"
                             value={formData.giftedUsername}
                             onChange={(e) => setFormData({ ...formData, giftedUsername: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 outline-none"
+                            className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 outline-none"
                           />
                           <input
                             type="text"
                             placeholder="Optional blessing message"
                             value={formData.giftMessage}
                             onChange={(e) => setFormData({ ...formData, giftMessage: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 outline-none"
+                            className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#11162b] border border-gray-200 dark:border-white/10 outline-none"
                           />
                         </div>
                       )}
@@ -822,13 +822,13 @@ export default function SubscribePage() {
                         required
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-white/10 text-xs outline-none"
                       />
                     </div>
 
                     <div>
                       <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1">Transfer Receipt</label>
-                      <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed rounded-2xl cursor-pointer border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/40 hover:bg-gray-100 transition-colors">
+                      <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed rounded-2xl cursor-pointer border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-gray-800/40 hover:bg-gray-100 transition-colors">
                         <Upload className="w-5 h-5 text-gray-400 mb-1" />
                         <span className="text-xs text-gray-500">
                           {proofFile ? proofFile.name : 'Click to select receipt image/PDF'}

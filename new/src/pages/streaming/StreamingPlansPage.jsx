@@ -247,7 +247,7 @@ export default function StreamingPlansPage() {
   if (loading && (!plans || plans.length === 0)) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-12">
-        <div className="w-12 h-12 border-4 border-gray-200 dark:border-gray-700 border-t-[#5b3ee4] rounded-full animate-spin mb-4"></div>
+        <div className="w-12 h-12 border-4 border-gray-200 dark:border-white/10 border-t-[#5b3ee4] rounded-full animate-spin mb-4"></div>
         <p className="text-gray-500 dark:text-gray-400 font-medium text-sm">Loading studio plans & channel info...</p>
       </div>
     );
@@ -260,7 +260,7 @@ export default function StreamingPlansPage() {
         <div className="w-16 h-16 rounded-full bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center mb-6 text-[#5b3ee4] dark:text-[#a5b4fc] animate-pulse">
           <RefreshCw className="w-8 h-8 animate-spin" />
         </div>
-        <h2 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-2">Verifying Broadcaster Payment</h2>
+        <h2 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-2">Verifying Broadcaster Payment</h2>
         <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-6">
           Communicating securely with Squad and preparing your AWS IVS streaming channel. This usually takes just a few seconds...
         </p>
@@ -293,21 +293,21 @@ export default function StreamingPlansPage() {
 
       {/* Step 4: Celebratory Squad Payment Confirmed */}
       {step === 4 && (
-        <div className="w-full max-w-2xl bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden p-8 sm:p-12 text-center mx-auto animate-in zoom-in-95 duration-300">
+        <div className="w-full max-w-2xl bg-white dark:bg-[#11162b] rounded-3xl shadow-sm border border-gray-100 dark:border-white/[0.08] overflow-hidden p-8 sm:p-12 text-center mx-auto animate-in zoom-in-95 duration-300">
           <div className="w-20 h-20 bg-green-50 dark:bg-green-950/60 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-3 border border-emerald-200 dark:border-emerald-800">
             <Sparkles className="w-3.5 h-3.5" /> Instant Squad Activation
           </div>
-          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-3 tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-gray-950 dark:text-white mb-3 tracking-tight">
             Studio Broadcaster Activated!
           </h2>
           <p className="text-gray-600 dark:text-gray-300 mx-auto mb-8 text-sm sm:text-base max-w-lg leading-relaxed">
             Your payment was confirmed. Your dedicated AWS IVS channel has been provisioned and is ready for live broadcasting.
           </p>
 
-          <div className="bg-gray-50 dark:bg-gray-800/70 rounded-2xl p-6 mb-8 text-left max-w-md mx-auto border border-gray-200/80 dark:border-gray-700 space-y-3">
+          <div className="bg-gray-50 dark:bg-gray-800/70 rounded-2xl p-6 mb-8 text-left max-w-md mx-auto border border-gray-200/80 dark:border-white/10 space-y-3">
             <div className="flex justify-between items-center text-sm">
               <span className="text-gray-500 dark:text-gray-400 font-medium">Plan</span>
               <span className="font-bold text-gray-950 dark:text-white">
@@ -327,7 +327,7 @@ export default function StreamingPlansPage() {
               </span>
             </div>
             {verificationResult?.data?.end_date && (
-              <div className="flex justify-between items-center text-sm pt-2 border-t border-gray-200 dark:border-gray-700">
+              <div className="flex justify-between items-center text-sm pt-2 border-t border-gray-200 dark:border-white/10">
                 <span className="text-gray-500 dark:text-gray-400 font-medium">Access Valid Until</span>
                 <span className="font-bold text-emerald-700 dark:text-emerald-400">
                   {new Date(verificationResult.data.end_date).toLocaleDateString(undefined, { dateStyle: 'medium' })}
@@ -355,16 +355,16 @@ export default function StreamingPlansPage() {
 
       {/* Existing Active Plan View */}
       {step === 1 && currentStatus?.has_active_plan && !showPlansOverride && (
-        <div className="w-full max-w-2xl bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden p-8 sm:p-12 text-center mx-auto animate-in fade-in duration-300">
+        <div className="w-full max-w-2xl bg-white dark:bg-[#11162b] rounded-3xl shadow-sm border border-gray-100 dark:border-white/[0.08] overflow-hidden p-8 sm:p-12 text-center mx-auto animate-in fade-in duration-300">
           <div className="w-20 h-20 bg-green-50 dark:bg-green-950/60 rounded-full flex items-center justify-center mx-auto mb-6">
             <Check className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2 tracking-tight">Active Studio Subscription</h3>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2 tracking-tight">Active Studio Subscription</h3>
           <p className="text-gray-500 dark:text-gray-400 mx-auto mb-6 text-sm sm:text-base">
             Your studio broadcaster channel is provisioned and ready.
           </p>
           
-          <div className="bg-gray-50 dark:bg-gray-800/80 rounded-2xl p-6 mb-8 text-left max-w-md mx-auto border border-gray-200 dark:border-gray-700 space-y-3">
+          <div className="bg-gray-50 dark:bg-gray-800/80 rounded-2xl p-6 mb-8 text-left max-w-md mx-auto border border-gray-200 dark:border-white/10 space-y-3">
              <div className="flex justify-between items-center">
                 <span className="text-gray-500 dark:text-gray-400 font-medium text-sm">Active Plan</span>
                 <span className="font-bold text-gray-900 dark:text-white text-sm">{currentStatus.plan?.name}</span>
@@ -377,7 +377,7 @@ export default function StreamingPlansPage() {
                 <span className="text-gray-500 dark:text-gray-400 font-medium text-sm">Status</span>
                 <span className="font-bold text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-950/80 px-2.5 py-0.5 rounded-full text-xs">Active</span>
              </div>
-             <div className="flex justify-between items-center pt-2 border-t border-gray-200 dark:border-gray-700">
+             <div className="flex justify-between items-center pt-2 border-t border-gray-200 dark:border-white/10">
                 <span className="text-gray-500 dark:text-gray-400 font-medium text-sm">Expires</span>
                 <span className="font-bold text-gray-900 dark:text-white text-sm">
                   {currentStatus.plan?.end_date ? new Date(currentStatus.plan.end_date).toLocaleDateString(undefined, { dateStyle: 'medium' }) : 'Auto-renews'}
@@ -394,7 +394,7 @@ export default function StreamingPlansPage() {
             </button>
             <button 
               onClick={() => setShowPlansOverride(true)}
-              className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-6 py-3.5 rounded-full font-medium text-sm transition-colors w-full sm:w-auto border border-gray-200 dark:border-gray-700 cursor-pointer"
+              className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-6 py-3.5 rounded-full font-medium text-sm transition-colors w-full sm:w-auto border border-gray-200 dark:border-white/10 cursor-pointer"
             >
               Upgrade or Change Tier
             </button>
@@ -420,7 +420,7 @@ export default function StreamingPlansPage() {
              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-[#5b3ee4] dark:text-[#a5b4fc] mb-4">
                 <Radio className="w-7 h-7" />
              </div>
-             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 dark:text-white tracking-tight mb-3">
+             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 dark:text-white tracking-tight mb-3">
                Choose Your Studio Broadcaster Plan
              </h1>
              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
@@ -430,8 +430,8 @@ export default function StreamingPlansPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {plans.length === 0 && (
-              <div className="col-span-full text-center py-16 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl shadow-sm">
-                <h3 className="font-serif text-xl font-bold text-gray-950 dark:text-white mb-2">No Studio Plans Available</h3>
+              <div className="col-span-full text-center py-16 bg-white dark:bg-[#11162b] border border-gray-100 dark:border-white/[0.08] rounded-3xl shadow-sm">
+                <h3 className="font-display text-xl font-bold text-gray-950 dark:text-white mb-2">No Studio Plans Available</h3>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">There are currently no active studio tiers configured. Please contact administration.</p>
               </div>
             )}
@@ -443,10 +443,10 @@ export default function StreamingPlansPage() {
               return (
                 <div 
                   key={plan.id} 
-                  className={`bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col transition-all relative ${
+                  className={`bg-white dark:bg-[#11162b] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col transition-all relative ${
                     isPro 
                       ? 'border-2 border-[#5b3ee4] dark:border-[#818cf8] shadow-indigo-100/40 dark:shadow-none' 
-                      : 'border border-gray-100 dark:border-gray-800 hover:shadow-md'
+                      : 'border border-gray-100 dark:border-white/[0.08] hover:shadow-md'
                   }`}
                 >
                   {isPro && (
@@ -455,10 +455,10 @@ export default function StreamingPlansPage() {
                     </div>
                   )}
 
-                  <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-1.5">{plan.name}</h3>
+                  <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-1.5">{plan.name}</h3>
                   <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm mb-5 min-h-[36px]">{plan.description}</p>
 
-                  <div className="mb-6 pb-6 border-b border-gray-100 dark:border-gray-800">
+                  <div className="mb-6 pb-6 border-b border-gray-100 dark:border-white/[0.08]">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-bold text-[#5b3ee4] dark:text-[#818cf8] tracking-tight">
                         {pricing.primary}
@@ -520,7 +520,7 @@ export default function StreamingPlansPage() {
 
       {/* Step 2: Multi-Option Checkout (Squad Online + Bank Transfer Fallback) */}
       {step === 2 && selectedPlan && (
-        <div className="w-full max-w-4xl bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden animate-in slide-in-from-right-8 duration-300">
+        <div className="w-full max-w-4xl bg-white dark:bg-[#11162b] rounded-3xl shadow-sm border border-gray-100 dark:border-white/[0.08] overflow-hidden animate-in slide-in-from-right-8 duration-300">
           <div className="p-6 sm:p-10">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-6 sm:mb-8">
@@ -538,7 +538,7 @@ export default function StreamingPlansPage() {
               
               {/* Payment Method Column */}
               <div className="flex-1">
-                <h3 className="font-serif text-2xl font-bold text-gray-950 dark:text-white mb-2">
+                <h3 className="font-display text-2xl font-bold text-gray-950 dark:text-white mb-2">
                   Select Payment Method
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
@@ -591,13 +591,13 @@ export default function StreamingPlansPage() {
                       </p>
                       
                       <div className="grid grid-cols-3 gap-2 text-center text-xs font-medium text-gray-600 dark:text-gray-300">
-                        <div className="p-2.5 bg-white/80 dark:bg-gray-850 rounded-xl border border-indigo-100/50 dark:border-gray-800">
+                        <div className="p-2.5 bg-white/80 dark:bg-white/[0.04] rounded-xl border border-indigo-100/50 dark:border-white/[0.08]">
                           💳 Cards (Mastercard, Visa, Verve)
                         </div>
-                        <div className="p-2.5 bg-white/80 dark:bg-gray-850 rounded-xl border border-indigo-100/50 dark:border-gray-800">
+                        <div className="p-2.5 bg-white/80 dark:bg-white/[0.04] rounded-xl border border-indigo-100/50 dark:border-white/[0.08]">
                           🏦 Virtual Bank Transfer
                         </div>
-                        <div className="p-2.5 bg-white/80 dark:bg-gray-850 rounded-xl border border-indigo-100/50 dark:border-gray-800">
+                        <div className="p-2.5 bg-white/80 dark:bg-white/[0.04] rounded-xl border border-indigo-100/50 dark:border-white/[0.08]">
                           📱 USSD (*737#)
                         </div>
                       </div>
@@ -615,7 +615,7 @@ export default function StreamingPlansPage() {
                 {/* Bank Transfer Manual Fallback Content */}
                 {paymentMethod === 'bank_transfer' && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <div className="bg-[#f4f6fc] dark:bg-gray-850 rounded-2xl p-5 border border-indigo-100/50 dark:border-gray-800">
+                    <div className="bg-[#f4f6fc] dark:bg-white/[0.04] rounded-2xl p-5 border border-indigo-100/50 dark:border-white/[0.08]">
                       <div className="flex items-center gap-2 font-bold text-gray-950 dark:text-white mb-2 text-base">
                         <CreditCard className="w-5 h-5 text-[#5b3ee4]" /> Manual Bank Transfer Details
                       </div>
@@ -628,7 +628,7 @@ export default function StreamingPlansPage() {
                             <span>Account Name:</span>
                             <span className="font-medium text-gray-900 dark:text-white">LMAM - Music App</span>
                          </div>
-                         <div className="flex items-center justify-between pt-1 border-t border-gray-200 dark:border-gray-700">
+                         <div className="flex items-center justify-between pt-1 border-t border-gray-200 dark:border-white/10">
                             <span>Account Number:</span>
                             <div className="flex items-center gap-1.5">
                               <span className="font-bold text-gray-900 dark:text-white font-mono text-base">1000316347</span>
@@ -649,7 +649,7 @@ export default function StreamingPlansPage() {
                       <label className="block text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-2">
                         Upload Proof of Payment (Image / PDF)
                       </label>
-                      <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors overflow-hidden relative">
+                      <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors overflow-hidden relative">
                         {proofFile ? (
                           <div className="absolute inset-0 bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center p-4 text-center">
                             <span className="text-[#5b3ee4] dark:text-[#a5b4fc] font-medium truncate max-w-full text-sm">
@@ -680,9 +680,9 @@ export default function StreamingPlansPage() {
               
               {/* Order Summary Column */}
               <div className="lg:w-80 shrink-0">
-                <div className="bg-gray-50 dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 flex flex-col justify-between">
+                <div className="bg-gray-50 dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-white/10 flex flex-col justify-between">
                   <div>
-                    <h4 className="font-serif font-bold text-gray-950 dark:text-white mb-4 text-lg">
+                    <h4 className="font-display font-bold text-gray-950 dark:text-white mb-4 text-lg">
                       Order Summary
                     </h4>
                     
@@ -703,7 +703,7 @@ export default function StreamingPlansPage() {
                       <span className="text-gray-900 dark:text-white font-medium capitalize">{selectedPlan.billing_period || 'Monthly'}</span>
                     </div>
 
-                    <div className="border-t border-gray-200 dark:border-gray-700 my-4"></div>
+                    <div className="border-t border-gray-200 dark:border-white/10 my-4"></div>
 
                     <div className="flex justify-between items-baseline mb-6">
                       <span className="font-bold text-gray-900 dark:text-white text-base">Total Due</span>
@@ -779,11 +779,11 @@ export default function StreamingPlansPage() {
 
       {/* Step 3: Manual Bank Transfer Receipt Success */}
       {step === 3 && (
-        <div className="w-full max-w-2xl bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden animate-in zoom-in-95 duration-300 p-8 sm:p-12 text-center mx-auto">
+        <div className="w-full max-w-2xl bg-white dark:bg-[#11162b] rounded-3xl shadow-sm border border-gray-100 dark:border-white/[0.08] overflow-hidden animate-in zoom-in-95 duration-300 p-8 sm:p-12 text-center mx-auto">
           <div className="w-20 h-20 bg-green-50 dark:bg-green-950/60 rounded-full flex items-center justify-center mx-auto mb-6">
             <Check className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2 tracking-tight">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white mb-2 tracking-tight">
             Receipt Uploaded!
           </h3>
           <p className="text-gray-500 dark:text-gray-400 mx-auto mb-8 text-sm sm:text-base leading-relaxed max-w-md">
